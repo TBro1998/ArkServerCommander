@@ -1,21 +1,191 @@
-# ARK Server Commander
+<p align="center"><img src="images/icon.png" width="96" alt="ARKFGF"></p>
 
-这个仓库只用来发布 ARK Server Commander 的版本和更新说明，不包含源码。
+<h1 align="center">ARK Server Commander</h1>
 
-ARK Server Commander 是自托管的 Web 管理端，在 Linux + Docker 上开《方舟：生存进化》（ASE）和《方舟：生存飞升》（ASA）服务器。
+<p align="center">
+  English | <a href="README-zh.md">中文</a>
+</p>
 
-- 安装说明和 `docker-compose.yml`：[arkfgf.com/commander](https://arkfgf.com/commander)
-- 镜像：Docker Hub [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander)
-- 每个版本改了什么：[Releases](https://github.com/TBro1998/ArkServerCommander/releases)。Commander 设置页会提示新版本，可以一键更新
-- 问题反馈：服主 QQ 群 953242676，或者在本仓库提 Issue
+<p align="center">
+  A free, self-hosted web manager for ARK: Survival Evolved (ASE) and ARK: Survival Ascended (ASA) dedicated servers on Linux + Docker.<br>
+  <a href="https://arkfgf.com/en/commander"><b>About and install</b></a> ·
+  <a href="https://hub.docker.com/r/tbro98/arkservercommander">Docker Hub</a> ·
+  <a href="https://github.com/TBro1998/ArkServerCommander/releases">Release notes</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
+</p>
 
----
+> This repository only publishes releases and release notes. The source code is not public.
 
-This repository only publishes ARK Server Commander releases and release notes; the source code is not public.
+> ⚠️ The project is still in development and some features have only been verified in test environments. Try it on a test server first.
 
-ARK Server Commander is a self-hosted web manager for ARK: Survival Evolved (ASE) and ARK: Survival Ascended (ASA) dedicated servers on Linux + Docker.
+![Home: servers, online players, resource usage, images and disk](images/home.png)
 
-- Install guide and `docker-compose.yml`: [arkfgf.com/commander](https://arkfgf.com/commander)
-- Image: Docker Hub [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander)
-- Release notes: [Releases](https://github.com/TBro1998/ArkServerCommander/releases). Commander's settings page tells you about new versions and can update itself
-- Feedback: open an issue in this repository
+## Features
+
+**Hosting and operations**
+
+- Each server runs in its own Docker container. Choose ASE or ASA when you create it; clusters (cross-server transfers) are supported
+- Server files and mods are downloaded on first start and kept when a container is recreated; new servers copy server files from one that is already installed
+- One-click start / stop / restart and automatic restart on crash. See the current stage (downloading, installing mods, loading, joinable), online players and CPU / memory / disk at a glance
+- Scheduled tasks: restart (with countdown broadcasts), backup, update, command, start / stop
+- One-click server and mod updates, or update on every start; choose the game version (Snail Aquatica / Wildcard Original)
+- Live logs (server output, ShooterGame.log, plugin logs) and an RCON console: run commands, broadcast, save the world, kick / ban online players
+- Save backups: manual or scheduled, download, upload, restore
+- Save data: players, tribes (members and tribe log), tamed creatures (level, stat points, imprint) and structure counts read from the save files, shown on the official map
+- Reachability check: after a server starts, Commander checks whether players can reach it from the internet and lists likely causes when they can't
+
+**Configuration**
+
+- GameUserSettings.ini, Game.ini and launch arguments in one editor grouped by purpose (rates, breeding, structures, PvP and more), with search across groups and a raw text view
+- Export a config to a file, import it from a file, or copy it to several servers at once (pick game settings, launch arguments, mods and more; names, ports and admin passwords are never overwritten)
+- Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods; CurseForge project IDs for ASA
+- Plugins: ArkApi for ASE (3.56 built in) and AsaApi for ASA, enabled per server. Install and update plugins from ark-server-api.com through the plugin catalog or upload a zip; edit config.json in the browser
+
+**arkfgf.com** (sign in with Steam to link an [arkfgf.com](https://arkfgf.com/en) account)
+
+- **Publish to the server list**: one switch puts a server with a public IP on [arkfgf.com/servers](https://arkfgf.com/en/servers)
+- **P2P rooms**: host without a public IP; players join from [arkfgf.com/rooms](https://arkfgf.com/en/rooms) with [ARKFGF Player Tools](https://github.com/TBro1998/ArkPlayerTools). A server uses either the server list or a P2P room, not both
+- **Player portal**: a web page for your players with announcements, server status and settings, your rules and guides and the ArkShop store; players who sign in with Steam see their points. Player Tools can open it directly
+
+**Also**
+
+- Update Commander itself with one click; if the new version fails to start, the previous one is restored automatically
+- Built-in MCP endpoint so agents such as Claude Code and Cursor can manage servers, with full-control or read-only tokens
+- Chinese / English interface
+
+## Install
+
+### Requirements
+
+- Linux + Docker (Docker Desktop on Windows / macOS also works, see the FAQ)
+- 8 GB+ memory and 20 GB+ disk per ARK server recommended
+
+### Start
+
+Create a folder containing [docker-compose.yml](docker-compose.yml):
+
+```yml
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    ports:
+      # Web UI port; change it if you like
+      - "8080:8080"
+    volumes:
+      # Database, login secret, server files, saves and backups
+      - ./data:/data
+      # Commander uses the host's Docker to create and manage server containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    privileged: true
+```
+
+Then run in that folder:
+
+```bash
+sudo docker compose up -d
+```
+
+Open `http://<server IP>:8080` in a browser. The first visit takes you to the setup page; create the admin account, sign in and click "New server".
+
+### Optional environment variables
+
+Add them under `environment` in `docker-compose.yml`; none are required:
+
+| Variable | Description |
+| --- | --- |
+| `COOKIE_SECURE` | Set to `true` when you use HTTPS. Leave it unset for plain HTTP, otherwise you can't sign in |
+| `PUBLIC_HOST` | The public address (IP or domain) players connect to. Detected automatically when unset |
+| `CONTAINER_TZ` | Time zone of the ARK server containers, `Asia/Shanghai` by default; applies to new or recreated containers |
+| `BACKUP_DIR` | Backup folder, `/data/backups` by default |
+| `HOST_DATA_DIR` | Absolute host path of `./data`. Usually detected automatically; set it only if startup asks you to |
+| `SERVER_FILES_VOLUME` | `auto` (default) / `on` / `off`: keep server files in a Docker volume, see the FAQ |
+| `ARKFGF_API` | Set to `off` to turn off the arkfgf.com account, publishing, P2P rooms and the plugin catalog |
+| `JWT_SECRET` | Login secret, generated automatically; normally leave it unset |
+| `LOG_LEVEL` | Log level: `debug` / `info` / `warn` / `error` |
+
+## Usage notes
+
+### Publishing to the server list
+
+- The query port (UDP) must be reachable from the internet; the website uses it to confirm the server
+- Once published, Commander reports the list of online players (player names and Steam accounts) over RCON every 30 minutes. The website uses it to show the real player count and verifies the reported numbers. The player list is never made public
+
+### P2P rooms
+
+Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Players who join the room with Player Tools connect directly to that node; traffic is not relayed. All P2P servers of one Commander share one room, so players join once and can reach any of them. You can kick and ban room members from Commander.
+
+### Player portal
+
+Turn it on under "Player portal" in the top navigation. The default port is 8090 (TCP; open it in your firewall). Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
+
+### Agent access (MCP)
+
+1. Open "Settings → Agent access (MCP)", enter a token name and click "Create" (turn on "Read-only" for an agent that should only look). The token is shown only once
+2. Add the server to your agent. For Claude Code:
+   ```bash
+   claude mcp add --transport http ark-commander http://<host>:8080/mcp --header "Authorization: Bearer <token>"
+   ```
+   Other clients use the same URL (Streamable HTTP) and `Authorization` header; the settings page has a ready-to-copy JSON config
+3. Revoke a token on the same page and it stops working immediately
+
+MCP uses the same port as the web UI. If it is reachable from the internet, put it behind an HTTPS reverse proxy, because the token is sent with every request.
+
+## FAQ
+
+**How do I update Commander?** In "Settings → About", click "Check for updates", then "Update now". The page is unavailable for about a minute and reloads when done; running ARK servers and P2P rooms keep running, and if the new version doesn't start properly the previous one is restored. One-click update requires `tbro98/arkservercommander:latest` with `/var/run/docker.sock` mounted. If you pinned a version, run `docker compose pull && docker compose up -d` in the folder with `docker-compose.yml`.
+
+**How do I update the ARK server images?** Under "Images" on the home page, click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Server files, saves and configs live in volumes, so nothing is lost or downloaded again.
+
+**Where is my data, and how do I back it up?** Everything is under `./data`: each server's saves, configs, plugins and server files in `data/servers/<id>/`, backups in `data/backups/<id>/`. Back up, download and restore from the "Backups" tab of a server, or add a scheduled backup under "Schedules". Data is kept when you delete a server unless you choose otherwise.
+
+**Does it run on Docker Desktop (Windows / macOS)?** Yes, without changing `docker-compose.yml`. Docker Desktop reaches `./data` through file sharing, which makes downloading ~20 GB of server files very slow, so Commander keeps the server files of new servers in a Docker volume while saves, configs, plugins and backups stay in `./data`. After `docker compose down` the next start gets a new volume and Commander copies the server files over automatically. Set `SERVER_FILES_VOLUME=off` to turn this off.
+
+**Which images are used?** Commander itself is [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander). ASE servers use the native Linux server `tbro98/ase-server:linux` by default and `tbro98/ase-server:proton` (Windows server under GE-Proton) when ArkApi is enabled; ASA servers use `tbro98/asa-server:proton`. Missing images are downloaded when a server needs them.
+
+**How do players join an ASA server?** ASA has no query port and isn't listed on Steam. Players search for the server name in the in-game browser, or type `open IP:port` in the console.
+
+## Screenshots
+
+**Server list: cards with start/stop and shortcuts to console, logs and settings**
+
+![Server list](images/servers.png)
+
+**List view: one server per row with status, players, resources and address**
+
+![List view](images/servers-list.png)
+
+**Server details: connection info, configuration and mod updates**
+
+![Server details](images/server-detail.png)
+
+**Manage: update game/mods, recreate the container, export, import and copy configs, delete the server**
+
+![Manage](images/server-manage.png)
+
+**Scheduled tasks: restart, backup and update with countdown broadcasts**
+
+![Scheduled tasks](images/server-schedules.png)
+
+**Edit server: settings grouped by purpose, side navigation with counts of changed items**
+
+![Edit server](images/form-general.png)
+
+**Mods and clusters: Workshop mod names and load order, cross-server transfers**
+
+![Mods and clusters](images/form-mods.png)
+
+**Rates: settings from GameUserSettings.ini, Game.ini and launch arguments in one place**
+
+![Rates](images/form-rates.png)
+
+**Search: find settings by name, key or description across all groups**
+
+![Search](images/form-search.png)
+
+## Feedback
+
+Open an [issue](https://github.com/TBro1998/ArkServerCommander/issues) in this repository.
+
+ARK is a trademark of Studio Wildcard. ARK Server Commander is a third-party tool and is not affiliated with Studio Wildcard.

@@ -1,0 +1,194 @@
+<p align="center"><img src="images/icon.png" width="96" alt="ARKFGF"></p>
+
+<h1 align="center">ARK Server Commander</h1>
+
+<p align="center">
+  <a href="README.md">English</a> | 中文
+</p>
+
+<p align="center">
+  在 Linux + Docker 上开《方舟：生存进化》（ASE）和《方舟：生存飞升》（ASA）服务器的 Web 管理端，免费、自托管。<br>
+  <a href="https://arkfgf.com/commander"><b>介绍和安装</b></a> ·
+  <a href="https://hub.docker.com/r/tbro98/arkservercommander">Docker Hub</a> ·
+  <a href="https://github.com/TBro1998/ArkServerCommander/releases">更新记录</a> ·
+  <a href="ROADMAP-zh.md">路线图</a>
+</p>
+
+> 这个仓库只用来发布版本和更新说明，不包含源码。
+
+> ⚠️ 项目还在开发阶段，部分功能只在测试环境里验证过，建议先在测试服务器上使用。
+
+![首页概览：服务器、在线人数、资源占用、镜像和磁盘](images/home.png)
+
+## 功能
+
+**开服和运维**
+
+- 每台服务器运行在独立的 Docker 容器里，创建时选择 ASE 或 ASA，支持集群（跨服传输）
+- 首次启动自动下载服务端文件和 Mod，重建容器不会重新下载；新服务器从已安装的服务器复制服务端文件
+- 一键启动 / 停止 / 重启，崩溃自动重启；运行阶段（下载进度、安装 Mod、加载中、可以连接）、在线人数、CPU / 内存 / 磁盘一目了然
+- 定时任务：重启（提前广播倒计时）、备份、更新、执行命令、启动 / 停止
+- 一键更新服务端和 Mod，或者每次启动时自动更新；可以选择游戏版本（蜗牛海洋正式版 / 通配符原版）
+- 实时日志（服务器输出、ShooterGame.log、插件日志），RCON 控制台：执行命令、广播、保存世界、踢出 / 封禁在线玩家
+- 存档备份：手动或定时备份，下载、上传、恢复
+- 存档数据：从存档读出玩家、部落（成员和部落日志）、驯养的恐龙（等级、加点、印记）和建筑数量，在官方地图上标出位置
+- 公网可达性检测：服务器启动后检查玩家能不能从公网连进来，连不上时列出可能的原因
+
+**配置**
+
+- GameUserSettings.ini、Game.ini 和启动参数按用途分组统一编辑（倍率、繁殖、建筑、PvP 等），可以跨分组搜索，也可以直接改文本
+- 配置导出为文件、从文件导入，或一次复制到多台服务器（可以只选游戏设置、启动参数、Mod 等部分，不覆盖名称、端口和管理员密码）
+- Mod 管理：ASE 显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod；ASA 填 CurseForge 项目 ID
+- 插件：ASE 用 ArkApi（内置 3.56），ASA 用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
+
+**arkfgf.com**（需要用 Steam 登录绑定 [arkfgf.com](https://arkfgf.com) 账号）
+
+- **发布到服务器列表**：一个开关把有公网 IP 的服务器放进 [arkfgf.com/servers](https://arkfgf.com/servers)
+- **P2P 联机房**：没有公网 IP 也能开服，玩家在 [arkfgf.com/rooms](https://arkfgf.com/rooms) 用 [ARKFGF 玩家工具](https://github.com/TBro1998/ArkPlayerTools) 直连进服。一台服务器只能在「发布到服务器列表」和「P2P 联机房」中选一个
+- **玩家站**：给玩家看的网页，有公告、服务器状态和设置、服主写的规则和指南、ArkShop 商店，玩家用 Steam 登录后能看到自己的点数；玩家工具可以直接打开
+
+**其他**
+
+- 一键更新管理端，新版本起不来时自动恢复到原来的版本
+- 内置 MCP 接口：Claude Code、Cursor 等 Agent 可以直接管理服务器，令牌分完全控制和只读
+- 中文 / 英文界面
+
+## 安装
+
+### 系统要求
+
+- Linux + Docker（Windows / macOS 的 Docker Desktop 也能用，见常见问题）
+- 每台 ARK 服务器建议 8 GB 以上内存、20 GB 以上磁盘
+
+不熟悉 Docker 的话，推荐先装 [1Panel](https://1panel.cn/docs/v2/installation/online_installation/) 管理 Docker 环境。
+
+### 启动
+
+新建一个目录，放入 [docker-compose.yml](docker-compose.yml)：
+
+```yml
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    ports:
+      # 网页端口，可以改成别的
+      - "8080:8080"
+    volumes:
+      # 数据库、登录密钥、服务器文件、存档和备份
+      - ./data:/data
+      # 管理端要用宿主机的 Docker 创建和管理服务器容器
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    privileged: true
+```
+
+在这个目录里执行：
+
+```bash
+sudo docker compose up -d
+```
+
+然后用浏览器打开 `http://<服务器 IP>:8080`。第一次打开会进入初始化页面，设置管理员账号和密码后登录，点「新建服务器」就能开服。
+
+### 可选的环境变量
+
+写在 `docker-compose.yml` 的 `environment` 里，都不是必须的：
+
+| 变量 | 说明 |
+| --- | --- |
+| `COOKIE_SECURE` | 通过 HTTPS 访问时设为 `true`，纯 HTTP 访问时不要设置，否则无法登录 |
+| `PUBLIC_HOST` | 玩家连接用的公网地址（IP 或域名）。不设置时自动探测公网 IP |
+| `CONTAINER_TZ` | ARK 服务器容器的时区，默认 `Asia/Shanghai`，只对新建或重建的容器生效 |
+| `BACKUP_DIR` | 存档备份目录，默认 `/data/backups` |
+| `HOST_DATA_DIR` | `./data` 在宿主机上的绝对路径。一般会自动探测，启动时报错提示设置它时再填 |
+| `SERVER_FILES_VOLUME` | `auto`（默认）/ `on` / `off`，是否把服务端文件放在 Docker 卷里，见常见问题 |
+| `ARKFGF_API` | 设为 `off` 时关闭 arkfgf.com 账号、发布、P2P 联机房和插件目录 |
+| `JWT_SECRET` | 登录密钥，默认自动生成，一般不用设置 |
+| `LOG_LEVEL` | 日志级别：`debug` / `info` / `warn` / `error` |
+
+## 使用说明
+
+### 发布到服务器列表
+
+- 查询端口（UDP）要能从公网访问，网站会用它确认服务器
+- 发布后 Commander 每 30 分钟用 RCON 上报一次在线玩家列表（玩家名称和 Steam 账号），网站用它显示真实在线人数，并会核实上报的人数。玩家列表不公开
+
+### P2P 联机房
+
+在服务器详情页打开「P2P 联机房」后，Commander 会运行一个 EasyTier 节点，玩家用玩家工具加入房间后直连到这个节点，流量不经过中转。一个管理端的所有联机服务器在同一个房间里，玩家加入一次就能连任意一台；可以在管理端踢出和封禁房间里的玩家。
+
+### 玩家站
+
+在顶部导航「玩家站」里打开，默认端口 8090（TCP，要在防火墙放行）。可以发布公告、写规则和指南页面、选择显示哪些服务器。玩家站运行在单独的受限容器里，只能读取管理端为它生成的数据。
+
+### Agent 接入（MCP）
+
+1. 打开「设置 → Agent 接入（MCP）」，填写令牌名称后点「创建」（只想让 Agent 查看时打开「只读」）。令牌只显示一次
+2. 在 Agent 里添加 MCP 服务，以 Claude Code 为例：
+   ```bash
+   claude mcp add --transport http ark-commander http://<主机>:8080/mcp --header "Authorization: Bearer <令牌>"
+   ```
+   其他客户端用同一个地址（Streamable HTTP）和 `Authorization` 请求头，设置页有可以直接复制的 JSON 配置
+3. 在同一页面撤销令牌后立即失效
+
+MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理后面，因为每次请求都带着令牌。
+
+## 常见问题
+
+**怎么更新管理端？** 在「设置 → 关于」里点「检查更新」，有新版本时点「立即更新」。期间页面大约一分钟打不开，完成后自动刷新；运行中的 ARK 服务器和 P2P 联机房不会停止，新版本没能正常启动时自动恢复到原来的版本。一键更新要求使用 `tbro98/arkservercommander:latest` 并挂载 `/var/run/docker.sock`；固定了版本号时，在 `docker-compose.yml` 所在目录执行 `docker compose pull && docker compose up -d`。
+
+**怎么更新 ARK 服务器镜像？** 在首页的「镜像管理」里点「检查更新」，再点「更新」。可以只更新镜像（运行中的服务器下次启动时换新镜像），或者更新后马上重启运行中的服务器。服务端文件、存档和配置都在卷里，换镜像不会丢失，也不用重新下载。
+
+**数据在哪里？怎么备份？** 所有数据都在 `./data` 下：服务器的存档、配置、插件和服务端文件在 `data/servers/<编号>/`，备份在 `data/backups/<编号>/`。可以在服务器详情页的「备份」标签里备份、下载和恢复，也可以在「定时任务」里设置定时备份。删除服务器时默认保留数据。
+
+**能在 Windows / macOS 的 Docker Desktop 上运行吗？** 可以，`docker-compose.yml` 不用改。Docker Desktop 读写 `./data` 要经过文件共享，下载约 20 GB 的服务端文件会非常慢，所以管理端会自动把新服务器的服务端文件放进 Docker 自己的卷里，存档、配置、插件和备份仍在 `./data`。执行 `docker compose down` 后再启动会换一个新卷，管理端会自动把服务端文件复制过去。不需要时设置 `SERVER_FILES_VOLUME=off`。
+
+**用的是哪些镜像？** 管理端是 [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander)。ASE 服务器默认用原生 Linux 版服务端 `tbro98/ase-server:linux`，启用 ArkApi 时用 `tbro98/ase-server:proton`（GE-Proton 运行 Windows 版）；ASA 服务器用 `tbro98/asa-server:proton`。服务器用到的镜像还没下载时，启动时自动下载。
+
+**ASA 服务器怎么进？** ASA 没有查询端口，也不在 Steam 的服务器列表里。玩家在游戏内的服务器列表里搜索名称，或者在控制台输入 `open IP:端口`。
+
+## 界面截图
+
+**服务器列表：卡片视图，启停和控制台、日志、设置入口**
+
+![服务器列表](images/servers.png)
+
+**列表视图：一行一台服务器，状态、玩家、资源和连接地址**
+
+![列表视图](images/servers-list.png)
+
+**服务器详情：连接信息、配置和 Mod 更新**
+
+![服务器详情](images/server-detail.png)
+
+**管理：更新游戏 / Mod、重建容器、配置导出导入和复制、删除服务器**
+
+![管理](images/server-manage.png)
+
+**定时任务：重启、备份、更新，带倒计时广播**
+
+![定时任务](images/server-schedules.png)
+
+**编辑服务器：按用途分组，左侧导航，改过的项显示数量**
+
+![编辑服务器](images/form-general.png)
+
+**Mod 与集群：创意工坊 Mod 名称和加载顺序、跨服传输**
+
+![Mod 与集群](images/form-mods.png)
+
+**倍率：GameUserSettings.ini、Game.ini 和启动参数里的设置统一编辑**
+
+![倍率](images/form-rates.png)
+
+**搜索设置：按名称、键名或说明跨分组查找**
+
+![搜索设置](images/form-search.png)
+
+## 反馈
+
+- 服主 QQ 群：953242676
+- 或者在本仓库提 [Issue](https://github.com/TBro1998/ArkServerCommander/issues)
+
+ARK、方舟是 Studio Wildcard 的商标。ARK Server Commander 是第三方工具，和 Studio Wildcard 没有关联。

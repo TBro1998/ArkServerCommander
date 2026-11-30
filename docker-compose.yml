@@ -1,0 +1,14 @@
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    ports:
+      # 网页端口，可以改成别的 / Web UI port
+      - "8080:8080"
+    volumes:
+      # 数据库、登录密钥、服务器文件、存档和备份 / Database, login secret, server files, saves and backups
+      - ./data:/data
+      # 管理端用宿主机的 Docker 管理服务器容器 / Commander manages server containers through the host's Docker
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    privileged: true
