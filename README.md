@@ -39,7 +39,8 @@
 **Configuration**
 
 - GameUserSettings.ini, Game.ini, Engine.ini and launch arguments in one editor grouped by purpose (rates, breeding, structures, PvP, map-specific options and more), with search across groups and a raw text view
-- Player and dino stat multipliers in a table; overrides such as engrams, level XP, per-creature damage and resistance, creature replacements and spawn weights, per-resource harvest amounts, crafting costs, stack sizes, supply crate contents and spawn containers are edited in forms, picking creatures and items from a searchable list instead of writing them by hand
+- Player and dino stat multipliers in a table; overrides such as engrams, level XP, per-creature damage and resistance, creature replacements and spawn weights, per-resource harvest amounts, crafting costs, stack sizes, supply crate contents and spawn containers are edited in forms, picking creatures and items from a searchable list instead of writing them by hand. The list is read from the server's own game files, so it includes the mods it loads; on ASE it has English and Chinese names, on ASA only names made from the class names
+- Welcome message and broadcasts in a color editor: select text and pick a color instead of writing RichColor tags
 - Export a config to a file, import it from a file, or copy it to several servers at once (pick game settings, launch arguments, mods and more; names, ports and admin passwords are never overwritten)
 - Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods, total conversion mods, clean up mods that are no longer used; with your own Steam Web API key, browse and search the Workshop in Commander; CurseForge project IDs for ASA
 - Plugins: ArkApi for ASE (3.56 built in) and AsaApi for ASA, enabled per server. Install and update plugins from ark-server-api.com through the plugin catalog or upload a zip; edit config.json in the browser
