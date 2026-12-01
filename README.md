@@ -27,18 +27,21 @@
 - Each server runs in its own Docker container. Choose ASE or ASA when you create it; clusters (cross-server transfers) are supported
 - Server files and mods are downloaded on first start and kept when a container is recreated; new servers copy server files from one that is already installed
 - One-click start / stop / restart and automatic restart on crash. See the current stage (downloading, installing mods, loading, joinable), online players and CPU / memory / disk at a glance
-- Scheduled tasks: restart (with countdown broadcasts), backup, update, command, start / stop
-- One-click server and mod updates, or update on every start; choose the game version (Snail Aquatica / Wildcard Original)
-- Live logs (server output, ShooterGame.log, plugin logs) and an RCON console: run commands, broadcast, save the world, kick / ban online players
+- Scheduled tasks: restart, backup (keep a number of copies or a number of days), update, update when available, wipe, command, start / stop
+- Shutdown countdowns: broadcast a countdown in game before stopping, restarting or updating, with your own messages and reason; run right away when nobody is online; cancel at any time
+- One-click server and mod updates, or update on every start; or check Steam and the Workshop on a schedule and only count down, update and restart when something is new; choose the game version (Snail Aquatica / Wildcard Original)
+- Live logs (server output, ShooterGame.log, plugin logs) and an RCON console: run commands, broadcast, save the world
+- Player management: online players and players from the save in one list; message, rename, kick, kill, ban and unban; edit the admin, exclusive-join (whitelist) and join-when-full lists
 - Save backups: manual or scheduled, download, upload, restore
 - Save data: players, tribes (members and tribe log), tamed creatures (level, stat points, imprint) and structure counts read from the save files, shown on the official map
 - Reachability check: after a server starts, Commander checks whether players can reach it from the internet and lists likely causes when they can't
 
 **Configuration**
 
-- GameUserSettings.ini, Game.ini and launch arguments in one editor grouped by purpose (rates, breeding, structures, PvP and more), with search across groups and a raw text view
+- GameUserSettings.ini, Game.ini, Engine.ini and launch arguments in one editor grouped by purpose (rates, breeding, structures, PvP, map-specific options and more), with search across groups and a raw text view
+- Player and dino stat multipliers in a table; overrides such as engrams, level XP, per-creature damage and resistance, creature replacements and spawn weights, per-resource harvest amounts, crafting costs, stack sizes, supply crate contents and spawn containers are edited in forms, picking creatures and items from a searchable list instead of writing them by hand
 - Export a config to a file, import it from a file, or copy it to several servers at once (pick game settings, launch arguments, mods and more; names, ports and admin passwords are never overwritten)
-- Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods; CurseForge project IDs for ASA
+- Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods, total conversion mods, clean up mods that are no longer used; with your own Steam Web API key, browse and search the Workshop in Commander; CurseForge project IDs for ASA
 - Plugins: ArkApi for ASE (3.56 built in) and AsaApi for ASA, enabled per server. Install and update plugins from ark-server-api.com through the plugin catalog or upload a zip; edit config.json in the browser
 
 **arkfgf.com** (sign in with Steam to link an [arkfgf.com](https://arkfgf.com/en) account)
@@ -144,6 +147,10 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 **Which images are used?** Commander itself is [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander). ASE servers use the native Linux server `tbro98/ase-server:linux` by default and `tbro98/ase-server:proton` (Windows server under GE-Proton) when ArkApi is enabled; ASA servers use `tbro98/asa-server:proton`. Missing images are downloaded when a server needs them.
 
+**How do I update automatically when there is an update?** Add an "Update when available" task under Schedules on the server page, e.g. every 30 minutes. It does nothing when nothing is new; otherwise it broadcasts a countdown in game (optionally running right away when nobody is online), stops the server, updates only the game or the mods that changed and starts it again. You can also click "Check for updates" on the Manage tab.
+
+**How do I set admins and a whitelist?** Edit the admin, exclusive-join and join-when-full lists on the Players tab of the server page. The exclusive-join list only applies after turning on "Whitelisted players only" under Settings → Network → Connections. The admin and exclusive-join lists apply after a restart; the join-when-full list applies immediately.
+
 **How do players join an ASA server?** ASA has no query port and isn't listed on Steam. Players search for the server name in the in-game browser, or type `open IP:port` in the console.
 
 ## Screenshots
@@ -164,7 +171,7 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 ![Manage](images/server-manage.png)
 
-**Scheduled tasks: restart, backup and update with countdown broadcasts**
+**Scheduled tasks: restart, backup, update and update when available, with countdown broadcasts**
 
 ![Scheduled tasks](images/server-schedules.png)
 
