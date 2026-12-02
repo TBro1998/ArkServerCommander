@@ -61,8 +61,10 @@
 
 ### Requirements
 
-- Linux + Docker (Docker Desktop on Windows / macOS also works, see the FAQ)
+- Linux + Docker, or Windows 10 / 11 + Docker Desktop (see "Install on Windows" below); Docker Desktop on macOS also works, see the FAQ
 - 8 GB+ memory and 20 GB+ disk per ARK server recommended
+
+New to Linux or Docker? Follow the [beginner install guide](https://arkfgf.com/en/commander/install): it walks through getting a server, installing Docker and opening the web panel, with copy-ready commands for both a Linux server and a Windows PC.
 
 ### Start
 
@@ -92,6 +94,42 @@ sudo docker compose up -d
 ```
 
 Open `http://<server IP>:8080` in a browser. The first visit takes you to the setup page; create the admin account, sign in and click "New server".
+
+### Install on Windows (Docker Desktop)
+
+Good for trying Commander out or playing with a few friends; the servers are only online while your PC is on. You need 64-bit Windows 10 (22H2) or Windows 11, ideally 16 GB+ RAM and 50 GB+ free disk (an SSD is best), with virtualization enabled in the BIOS (Task Manager → Performance → CPU should show Virtualization: Enabled).
+
+1. Search the Start menu for PowerShell, right-click it, choose "Run as administrator", run `wsl --install`, then restart the PC.
+2. Download and install Docker Desktop from the [Docker website](https://www.docker.com/products/docker-desktop/), keeping "Use WSL 2 instead of Hyper-V" checked. Open it, accept the agreement (you can skip signing in), and wait until the bottom-left corner shows Engine running. Turning on "Start Docker Desktop when you sign in" under Settings → General is recommended.
+3. Open a normal PowerShell window (not administrator) and paste the whole block below. It writes docker-compose.yml to `D:\ArkCommander` and starts Commander (without a D: drive, change both `D:\` to `C:\`):
+
+```powershell
+New-Item -ItemType Directory -Force -Path D:\ArkCommander | Out-Null
+Set-Location D:\ArkCommander
+@'
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    privileged: true
+'@ | Set-Content -Encoding ascii docker-compose.yml
+docker compose up -d
+```
+
+4. Open `http://localhost:8080` in a browser, create the admin account, sign in and click "New server".
+
+Notes:
+
+- Docker Desktop must stay running while you host, and the PC must not sleep; quitting Docker Desktop stops Commander and the ARK servers.
+- The first start downloads about 20 GB of server files, slower on Windows than on Linux. Commander keeps the server files in a Docker volume to speed this up; saves, settings and backups live in `D:\ArkCommander\data`.
+- Friends on the same home network type `open <your LAN IP>:7777` in the game console (run `ipconfig` in PowerShell to find the IPv4 address); on the same PC use `open 127.0.0.1:7777`. For friends elsewhere when you have no public IP, use a P2P room, see Usage notes below.
+- WSL uses at most half of your RAM by default, which is tight for ARK on a 16 GB PC: put `[wsl2]` and `memory=12GB` on two lines in `%UserProfile%\.wslconfig`, run `wsl --shutdown` in PowerShell, then reopen Docker Desktop.
 
 ### Optional environment variables
 

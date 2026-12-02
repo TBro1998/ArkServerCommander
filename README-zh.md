@@ -61,10 +61,10 @@
 
 ### 系统要求
 
-- Linux + Docker（Windows / macOS 的 Docker Desktop 也能用，见常见问题）
+- Linux + Docker，或 Windows 10 / 11 + Docker Desktop（见下面的「Windows 上安装」）；macOS 的 Docker Desktop 也能用，见常见问题
 - 每台 ARK 服务器建议 8 GB 以上内存、20 GB 以上磁盘
 
-不熟悉 Docker 的话，推荐先装 [1Panel](https://1panel.cn/docs/v2/installation/online_installation/) 管理 Docker 环境。
+第一次接触 Linux 或 Docker？看 [新手安装教程](https://arkfgf.com/commander/install)：从准备服务器、安装 Docker 到打开管理界面，每一步都有可以复制的命令，Linux 云服务器和 Windows 电脑两种方式都有。不熟悉 Docker 的话，也可以先装 [1Panel](https://1panel.cn/docs/v2/installation/online_installation/) 管理 Docker 环境。
 
 ### 启动
 
@@ -94,6 +94,42 @@ sudo docker compose up -d
 ```
 
 然后用浏览器打开 `http://<服务器 IP>:8080`。第一次打开会进入初始化页面，设置管理员账号和密码后登录，点「新建服务器」就能开服。
+
+### Windows 上安装（Docker Desktop）
+
+适合先试一试，或和朋友小范围联机；电脑要一直开着，服务器才在线。需要 Windows 10（22H2）或 Windows 11 64 位，建议 16 GB 以上内存、50 GB 以上剩余磁盘（最好是固态硬盘），并在 BIOS 里开启虚拟化（任务管理器 → 性能 → CPU 里「虚拟化」显示「已启用」）。
+
+1. 在开始菜单搜索 PowerShell，右键「以管理员身份运行」，执行 `wsl --install`，完成后重启电脑。
+2. 从 [Docker 官网](https://www.docker.com/products/docker-desktop/) 下载并安装 Docker Desktop，保留「Use WSL 2 instead of Hyper-V」的勾选。打开它并同意协议（要求登录时可以跳过），等左下角显示 Engine running。建议在 Settings → General 里勾选开机自动启动。
+3. 打开普通的 PowerShell（不用管理员），把下面整段粘贴执行。它会在 `D:\ArkCommander` 写好 docker-compose.yml 并启动 Commander（没有 D 盘就把两处 `D:\` 改成 `C:\`）：
+
+```powershell
+New-Item -ItemType Directory -Force -Path D:\ArkCommander | Out-Null
+Set-Location D:\ArkCommander
+@'
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    privileged: true
+'@ | Set-Content -Encoding ascii docker-compose.yml
+docker compose up -d
+```
+
+4. 浏览器打开 `http://localhost:8080`，设置管理员账号和密码后登录，点「新建服务器」。
+
+注意：
+
+- 开服期间 Docker Desktop 必须开着，电脑也不能睡眠；退出 Docker Desktop 会让 Commander 和 ARK 服务器一起停止。
+- 第一次启动要下载约 20 GB 的服务端文件，在 Windows 上比 Linux 慢。管理端会自动把服务端文件放进 Docker 自己的卷里加速，存档、配置和备份在 `D:\ArkCommander\data`。
+- 同一个局域网的朋友，在游戏控制台输入 `open <你的局域网 IP>:7777`（在 PowerShell 里执行 `ipconfig` 查看 IPv4 地址）；自己电脑上的游戏用 `open 127.0.0.1:7777`。不在同一个网络、又没有公网 IP 的话，用「P2P 联机房」，见下面的使用说明。
+- WSL 默认最多只用一半内存，16 GB 的电脑开方舟服务器会比较紧：在 `%UserProfile%\.wslconfig` 里写入 `[wsl2]` 和 `memory=12GB` 两行，再在 PowerShell 里执行 `wsl --shutdown` 并重新打开 Docker Desktop。
 
 ### 可选的环境变量
 
