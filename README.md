@@ -54,7 +54,7 @@
 **Also**
 
 - Update Commander itself with one click; if the new version fails to start, the previous one is restored automatically
-- Built-in MCP endpoint so agents such as Claude Code and Cursor can manage servers, with full-control or read-only tokens
+- Built-in MCP endpoint so personal agents such as Hermes, Openclaw, Doubao and DeepSeek can manage servers, with full-control or read-only tokens
 - Chinese / English interface
 
 ## Install
@@ -191,11 +191,7 @@ Turn it on under "Player portal" in the top navigation. The default port is 8090
 ### Agent access (MCP)
 
 1. Open "Settings → Agent access (MCP)", enter a token name and click "Create" (turn on "Read-only" for an agent that should only look). The token is shown only once
-2. Add the server to your agent. For Claude Code:
-   ```bash
-   claude mcp add --transport http ark-commander http://<host>:8080/mcp --header "Authorization: Bearer <token>"
-   ```
-   Other clients use the same URL (Streamable HTTP) and `Authorization` header; the settings page has a ready-to-copy JSON config
+2. When the token is created, the dialog shows a ready-made message. Copy it and send it to your personal agent (Hermes, Openclaw, Doubao, DeepSeek, etc.) and the agent adds the MCP server itself. You can also add it by hand: URL `http://<host>:8080/mcp` (Streamable HTTP) with an `Authorization: Bearer <token>` header; the settings page also has a ready-to-copy JSON config
 3. Revoke a token on the same page and it stops working immediately
 
 MCP uses the same port as the web UI. If it is reachable from the internet, put it behind an HTTPS reverse proxy, because the token is sent with every request.

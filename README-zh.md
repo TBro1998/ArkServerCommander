@@ -54,7 +54,7 @@
 **其他**
 
 - 一键更新管理端，新版本起不来时自动恢复到原来的版本
-- 内置 MCP 接口：Claude Code、Cursor 等 Agent 可以直接管理服务器，令牌分完全控制和只读
+- 内置 MCP 接口：Hermes、Openclaw、豆包、DeepSeek 等个人 Agent 可以直接管理服务器，令牌分完全控制和只读
 - 中文 / 英文界面
 
 ## 安装
@@ -191,11 +191,7 @@ docker compose up -d
 ### Agent 接入（MCP）
 
 1. 打开「设置 → Agent 接入（MCP）」，填写令牌名称后点「创建」（只想让 Agent 查看时打开「只读」）。令牌只显示一次
-2. 在 Agent 里添加 MCP 服务，以 Claude Code 为例：
-   ```bash
-   claude mcp add --transport http ark-commander http://<主机>:8080/mcp --header "Authorization: Bearer <令牌>"
-   ```
-   其他客户端用同一个地址（Streamable HTTP）和 `Authorization` 请求头，设置页有可以直接复制的 JSON 配置
+2. 创建令牌后，弹窗里有一段现成的话，直接复制发给你的个人 Agent（Hermes、Openclaw、豆包、DeepSeek 等），它会自己把这个 MCP 服务加进去。也可以手动添加：地址是 `http://<主机>:8080/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <令牌>`，设置页还有可以复制的 JSON 配置
 3. 在同一页面撤销令牌后立即失效
 
 MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理后面，因为每次请求都带着令牌。
