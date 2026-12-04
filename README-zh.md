@@ -66,6 +66,29 @@
 
 第一次接触 Linux 或 Docker？看 [新手安装教程](https://arkfgf.com/commander/install)：从准备服务器、安装 Docker 到打开管理界面，每一步都有可以复制的命令，Linux 云服务器和 Windows 电脑两种方式都有。不熟悉 Docker 的话，也可以先装 [1Panel](https://1panel.cn/docs/v2/installation/online_installation/) 管理 Docker 环境。
 
+### 一键安装
+
+不想手动装 Docker 的话，可以用一键脚本：自动安装运行环境（Linux 上是 Docker，Windows 上是 WSL 和 Docker Desktop），在国内网络下自动配置 Docker 镜像加速，然后启动 Commander。已经装好的组件会跳过，已有的镜像加速配置和 `docker-compose.yml` 不会被覆盖。
+
+Linux（用 root 或 sudo）：
+
+```bash
+curl -fsSL https://arkfgf.com/install/commander.sh | sudo bash
+```
+
+Windows（在普通 PowerShell 里粘贴，会弹出管理员权限窗口，点“是”）：
+
+```powershell
+iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/install/commander.ps1).RawContentStream.ToArray()))
+```
+
+注意：
+
+- Windows 上开启 WSL 后要重启一次电脑，重启并登录后脚本会自动继续，不用再粘贴命令。
+- 默认安装在 `/opt/ark-commander`（Linux）或 `D:\ArkCommander`（Windows，没有 D 盘时用 `C:\ArkCommander`）。
+- 脚本改不了云厂商控制台的安全组，云服务器需要自己放行端口，见 [新手安装教程](https://arkfgf.com/commander/install)。
+- 脚本跑不通时，按下面的步骤手动安装。
+
 ### 启动
 
 新建一个目录，放入 [docker-compose.yml](docker-compose.yml)：

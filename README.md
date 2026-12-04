@@ -66,6 +66,29 @@
 
 New to Linux or Docker? Follow the [beginner install guide](https://arkfgf.com/en/commander/install): it walks through getting a server, installing Docker and opening the web panel, with copy-ready commands for both a Linux server and a Windows PC.
 
+### One-click install
+
+If you would rather not install Docker by hand, use the one-click script. It installs the runtime environment (Docker on Linux; WSL and Docker Desktop on Windows), sets up a Docker registry mirror automatically when Docker Hub is hard to reach from your network, then starts Commander. Components that are already installed are skipped, and an existing registry mirror setting or `docker-compose.yml` is never overwritten.
+
+Linux (as root or with sudo):
+
+```bash
+curl -fsSL https://arkfgf.com/install/commander.sh | sudo bash
+```
+
+Windows (paste into a normal PowerShell window; click Yes in the administrator permission pop-up):
+
+```powershell
+iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/install/commander.ps1).RawContentStream.ToArray()))
+```
+
+Notes:
+
+- On Windows the PC has to restart once after WSL is turned on. After you restart and sign in, the script continues by itself; there is no need to paste the command again.
+- The default install folder is `/opt/ark-commander` on Linux and `D:\ArkCommander` on Windows (`C:\ArkCommander` if there is no D: drive).
+- The script cannot change your hosting provider's security group, so on a cloud server you still need to open the ports yourself; see the [beginner install guide](https://arkfgf.com/en/commander/install).
+- If the script fails, install manually with the steps below.
+
 ### Start
 
 Create a folder containing [docker-compose.yml](docker-compose.yml):
