@@ -84,6 +84,8 @@ services:
       # 管理端要用宿主机的 Docker 创建和管理服务器容器
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+    # 内存上限；扫描服务端文件产生的缓存可回收
+    mem_limit: 512m
     privileged: true
 ```
 
@@ -117,6 +119,7 @@ services:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+    mem_limit: 512m
     privileged: true
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d

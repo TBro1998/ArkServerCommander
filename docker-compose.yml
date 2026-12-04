@@ -11,4 +11,6 @@ services:
       # 管理端用宿主机的 Docker 管理服务器容器 / Commander manages server containers through the host's Docker
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+    # 内存上限（扫描服务端文件产生的缓存可回收）/ Memory limit (file cache from scanning is reclaimable)
+    mem_limit: 512m
     privileged: true

@@ -84,6 +84,8 @@ services:
       # Commander uses the host's Docker to create and manage server containers
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+    # Memory limit; the file cache from scanning server files is reclaimable
+    mem_limit: 512m
     privileged: true
 ```
 
@@ -117,6 +119,7 @@ services:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+    mem_limit: 512m
     privileged: true
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
