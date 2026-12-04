@@ -47,7 +47,7 @@
 
 **arkfgf.com** (sign in with Steam to link an [arkfgf.com](https://arkfgf.com/en) account)
 
-- **Publish to the server list**: one switch puts a server with a public IP on [arkfgf.com/servers](https://arkfgf.com/en/servers)
+- **Publish to the server list**: one switch puts a server with a public IP on [arkfgf.com/ase/servers](https://arkfgf.com/en/ase/servers)
 - **P2P rooms**: host without a public IP; players join from [arkfgf.com/rooms](https://arkfgf.com/en/rooms) with [ARKFGF Player Tools](https://github.com/TBro1998/ArkPlayerTools). A server uses either the server list or a P2P room, not both
 - **Player portal**: a web page for your players with announcements, server status and settings, your rules and guides and the ArkShop store; players who sign in with Steam see their points. Player Tools can open it directly
 

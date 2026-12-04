@@ -47,7 +47,7 @@
 
 **arkfgf.com**（需要用 Steam 登录绑定 [arkfgf.com](https://arkfgf.com) 账号）
 
-- **发布到服务器列表**：一个开关把有公网 IP 的服务器放进 [arkfgf.com/servers](https://arkfgf.com/servers)
+- **发布到服务器列表**：一个开关把有公网 IP 的服务器放进 [arkfgf.com/ase/servers](https://arkfgf.com/ase/servers)
 - **P2P 联机房**：没有公网 IP 也能开服，玩家在 [arkfgf.com/rooms](https://arkfgf.com/rooms) 用 [ARKFGF 玩家工具](https://github.com/TBro1998/ArkPlayerTools) 直连进服。一台服务器只能在「发布到服务器列表」和「P2P 联机房」中选一个
 - **玩家站**：给玩家看的网页，有公告、服务器状态和设置、服主写的规则和指南、ArkShop 商店，玩家用 Steam 登录后能看到自己的点数；玩家工具可以直接打开
 
