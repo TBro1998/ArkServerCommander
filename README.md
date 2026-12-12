@@ -87,6 +87,7 @@ Notes:
 - On Windows the PC has to restart once after WSL is turned on. After you restart and sign in, the script continues by itself; there is no need to paste the command again.
 - The default install folder is `/opt/ark-commander` on Linux and `D:\ArkCommander` on Windows (`C:\ArkCommander` if there is no D: drive).
 - The script cannot change your hosting provider's security group, so on a cloud server you still need to open the ports yourself; see the [beginner install guide](https://arkfgf.com/en/commander/install).
+- To use HTTPS for the web panel, see "HTTPS (optional)" below.
 - If the script fails, install manually with the steps below.
 
 ### Start
@@ -172,6 +173,58 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 | `ARKFGF_API` | Set to `off` to turn off the arkfgf.com account, publishing, P2P rooms and the plugin catalog |
 | `JWT_SECRET` | Login secret, generated automatically; normally leave it unset |
 | `LOG_LEVEL` | Log level: `debug` / `info` / `warn` / `error` |
+
+### HTTPS (optional)
+
+The web panel uses plain HTTP by default. To encrypt it without a domain, run Caddy next to Commander with a self-signed certificate for the server's IP:
+
+- One-click install: on Linux change the end of the command to `sudo HTTPS=1 bash`; on Windows run `$env:ARK_HTTPS=1` in PowerShell first, then paste the command. This only applies to a new install: an existing `docker-compose.yml` is left as it is, so delete it first to switch (your data in `data` is not affected).
+- Manual install: use this `docker-compose.yml`, put the `Caddyfile` below in the same folder, and start with `sudo docker compose --profile https up -d`:
+
+```yml
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    environment:
+      - COOKIE_SECURE=true
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    mem_limit: 1024m
+    privileged: true
+  caddy:
+    image: caddy:alpine
+    container_name: ark-commander-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+```
+
+```
+:443 {
+    tls internal
+    reverse_proxy ark-commander:8080
+}
+:80 {
+    redir https://{host}:443
+}
+```
+
+Then open `https://<server IP>` and open TCP 80 and 443 in the security group. The browser warns about the certificate the first time; choose to continue. Commander itself has no port mapping here, so the panel is only reachable through HTTPS. If you have your own domain and certificate, keep the default HTTP install, put your own reverse proxy in front and set `COOKIE_SECURE=true`.
 
 ## Usage notes
 

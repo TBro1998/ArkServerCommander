@@ -87,6 +87,7 @@ iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/in
 - Windows 上开启 WSL 后要重启一次电脑，重启并登录后脚本会自动继续，不用再粘贴命令。
 - 默认安装在 `/opt/ark-commander`（Linux）或 `D:\ArkCommander`（Windows，没有 D 盘时用 `C:\ArkCommander`）。
 - 脚本改不了云厂商控制台的安全组，云服务器需要自己放行端口，见 [新手安装教程](https://arkfgf.com/commander/install)。
+- 想让管理界面走 HTTPS，见下面的「HTTPS（可选）」。
 - 脚本跑不通时，按下面的步骤手动安装。
 
 ### 启动
@@ -172,6 +173,58 @@ docker compose up -d
 | `ARKFGF_API` | 设为 `off` 时关闭 arkfgf.com 账号、发布、P2P 联机房和插件目录 |
 | `JWT_SECRET` | 登录密钥，默认自动生成，一般不用设置 |
 | `LOG_LEVEL` | 日志级别：`debug` / `info` / `warn` / `error` |
+
+### HTTPS（可选）
+
+管理界面默认走 HTTP。想加密又没有域名的，可以在 Commander 旁边跑一个 Caddy，用服务器 IP 的自签名证书：
+
+- 一键安装：Linux 把命令末尾换成 `sudo HTTPS=1 bash`；Windows 先在 PowerShell 里运行 `$env:ARK_HTTPS=1`，再粘贴安装命令。只对新安装生效：已有的 `docker-compose.yml` 不会改，要切换先删掉它（`data` 里的数据不受影响）。
+- 手动安装：用下面的 `docker-compose.yml`，在同一个文件夹放下面的 `Caddyfile`，用 `sudo docker compose --profile https up -d` 启动：
+
+```yml
+services:
+  ark-commander:
+    image: tbro98/arkservercommander:latest
+    container_name: ark-commander
+    environment:
+      - COOKIE_SECURE=true
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    mem_limit: 1024m
+    privileged: true
+  caddy:
+    image: caddy:alpine
+    container_name: ark-commander-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+```
+
+```
+:443 {
+    tls internal
+    reverse_proxy ark-commander:8080
+}
+:80 {
+    redir https://{host}:443
+}
+```
+
+然后用 `https://<服务器 IP>` 打开，安全组放行 TCP 80 和 443。浏览器第一次会提示证书不受信任，点「继续访问」即可。这种部署下 Commander 自己不映射端口，管理界面只能经 HTTPS 访问。有自己的域名和证书的，用默认的 HTTP 部署，自己配反向代理，并设置 `COOKIE_SECURE=true`。
 
 ## 使用说明
 
