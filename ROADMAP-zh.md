@@ -12,7 +12,7 @@
 - 🔍 创意工坊站内搜索 Mod（需要填写自己的 Steam Web API Key）
 - 🗺️ 存档数据：从 ASE 和 ASA 的存档读出玩家、部落、驯养的恐龙和建筑数量，带地图视图
 - 🤖 MCP 接口：Claude Code、Cursor 等 Agent 可以直接管理服务器，令牌分完全控制和只读
-- 🌍 一键发布到 [arkfgf.com](https://arkfgf.com) 收录站，自动上报真实在线人数
+- 🌍 一键发布到 [arkfgf.com](https://arkfgf.com) 收录站，服务器启动后自动发布
 - 🔗 P2P 联机房：没有公网 IP 也能让玩家通过 ARKFGF 玩家工具进服
 - 🧩 插件目录：从 ark-server-api.com 一键安装和更新 ASE（ArkApi）和 ASA（AsaApi）插件，config.json 树形编辑
 - 🕹️ 可以选择游戏版本（蜗牛海洋正式版 / 通配符原版）

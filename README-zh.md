@@ -108,7 +108,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     # 内存上限；扫描服务端文件产生的缓存可回收
-    mem_limit: 512m
+    mem_limit: 1024m
     privileged: true
 ```
 
@@ -142,7 +142,7 @@ services:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-    mem_limit: 512m
+    mem_limit: 1024m
     privileged: true
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
@@ -178,7 +178,7 @@ docker compose up -d
 ### 发布到服务器列表
 
 - 查询端口（UDP）要能从公网访问，网站会用它确认服务器
-- 发布后 Commander 每 30 分钟用 RCON 上报一次在线玩家列表（玩家名称和 Steam 账号），网站用它显示真实在线人数，并会核实上报的人数。玩家列表不公开
+- Commander 只在服务器启动、可以连接后发布一次，不上报在线人数；在线状态和人数由网站自动获取
 
 ### P2P 联机房
 

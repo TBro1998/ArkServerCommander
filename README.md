@@ -108,7 +108,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     # Memory limit; the file cache from scanning server files is reclaimable
-    mem_limit: 512m
+    mem_limit: 1024m
     privileged: true
 ```
 
@@ -142,7 +142,7 @@ services:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-    mem_limit: 512m
+    mem_limit: 1024m
     privileged: true
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
@@ -178,7 +178,7 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 ### Publishing to the server list
 
 - The query port (UDP) must be reachable from the internet; the website uses it to confirm the server
-- Once published, Commander reports the list of online players (player names and Steam accounts) over RCON every 30 minutes. The website uses it to show the real player count and verifies the reported numbers. The player list is never made public
+- Commander publishes the server once after it starts and becomes joinable, and does not report player counts; the website picks up the online status and player count by itself
 
 ### P2P rooms
 

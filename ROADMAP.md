@@ -12,7 +12,7 @@ Want a feature, or think something should come sooner? Please open an [issue](ht
 - 🔍 In-app Steam Workshop mod search (requires your own Steam Web API key)
 - 🗺️ Save data: players, tribes, tamed creatures and structure counts read from ASE and ASA save files, with a map view
 - 🤖 MCP endpoint: agents such as Claude Code and Cursor can manage servers directly, with full-control or read-only tokens
-- 🌍 One-click publishing to the [arkfgf.com](https://arkfgf.com) server list, with real online player counts reported automatically
+- 🌍 One-click publishing to the [arkfgf.com](https://arkfgf.com) server list, published automatically when the server starts
 - 🔗 P2P rooms: players can join through ARKFGF Player Tools even without a public IP
 - 🧩 Plugin catalog: install and update ASE (ArkApi) and ASA (AsaApi) plugins from ark-server-api.com in one click, with a tree editor for config.json
 - 🕹️ Choice of game version (official release / preaquatica)
