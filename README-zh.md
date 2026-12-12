@@ -85,6 +85,7 @@ iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/in
 注意：
 
 - Windows 上开启 WSL 后要重启一次电脑，重启并登录后脚本会自动继续，不用再粘贴命令。
+- Windows Server 2022 / 2025 也能用脚本安装 Docker Desktop，但它不在 Docker 官方支持范围内；云服务器还要云厂商开启嵌套虚拟化。Windows Server 上更推荐直接用 Linux 云服务器。
 - 默认安装在 `/opt/ark-commander`（Linux）或 `D:\ArkCommander`（Windows，没有 D 盘时用 `C:\ArkCommander`）。
 - 脚本改不了云厂商控制台的安全组，云服务器需要自己放行端口，见 [新手安装教程](https://arkfgf.com/commander/install)。
 - 想让管理界面走 HTTPS，见下面的「HTTPS（可选）」。

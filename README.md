@@ -85,6 +85,7 @@ iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/in
 Notes:
 
 - On Windows the PC has to restart once after WSL is turned on. After you restart and sign in, the script continues by itself; there is no need to paste the command again.
+- The script also installs Docker Desktop on Windows Server 2022 / 2025, though Docker does not officially support it there; on a cloud server the provider must also enable nested virtualization. A Linux cloud server is usually the better choice.
 - The default install folder is `/opt/ark-commander` on Linux and `D:\ArkCommander` on Windows (`C:\ArkCommander` if there is no D: drive).
 - The script cannot change your hosting provider's security group, so on a cloud server you still need to open the ports yourself; see the [beginner install guide](https://arkfgf.com/en/commander/install).
 - To use HTTPS for the web panel, see "HTTPS (optional)" below.
