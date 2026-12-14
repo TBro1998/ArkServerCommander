@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  在 Linux + Docker 上开《方舟：生存进化》（ASE）和《方舟：生存飞升》（ASA）服务器的 Web 管理端，免费、自托管。<br>
+  在 Linux + Docker 上开生存进化（ASE）和生存飞升（ASA）服务器的 Web 管理端，免费、自托管。<br>
   <a href="https://arkfgf.com/commander"><b>介绍和安装</b></a> ·
   <a href="https://hub.docker.com/r/tbro98/arkservercommander">Docker Hub</a> ·
   <a href="https://github.com/TBro1998/ArkServerCommander/releases">更新记录</a> ·
@@ -24,12 +24,12 @@
 
 **开服和运维**
 
-- 每台服务器运行在独立的 Docker 容器里，创建时选择 ASE 或 ASA，支持集群（跨服传输）
+- 每台服务器运行在独立的 Docker 容器里，创建时选择生存进化（ASE）或生存飞升（ASA），支持集群（跨服传输）
 - 首次启动自动下载服务端文件和 Mod，重建容器不会重新下载；新服务器从已安装的服务器复制服务端文件
 - 一键启动 / 停止 / 重启，崩溃自动重启；运行阶段（下载进度、安装 Mod、加载中、可以连接）、在线人数、CPU / 内存 / 磁盘一目了然
 - 定时任务：重启、备份（按份数或天数清理）、更新、有更新时更新、删档、执行命令、启动 / 停止
 - 停服倒计时：停服、重启、更新前在游戏里广播倒计时，可以自定义广播内容和原因，没人在线时直接执行，随时可以取消
-- 一键更新服务端和 Mod，或者每次启动时自动更新；也可以定时检查 Steam 和创意工坊，有新版本时才倒计时、更新并重启；可以选择游戏版本（蜗牛海洋正式版 / 通配符原版）
+- 一键更新服务端和 Mod，或者每次启动时自动更新；也可以定时检查 Steam 和创意工坊，有新版本时才倒计时、更新并重启；可以选择游戏版本（蜗牛海洋正式版（361） / 通配符原版（358））
 - 实时日志（服务器输出、ShooterGame.log、插件日志），RCON 控制台：执行命令、广播、保存世界
 - 玩家管理：在线玩家和存档里的玩家一起列出，可以私聊、改名、踢出、击杀、封禁和解封；编辑管理员、专属加入（白名单）和满员可进名单
 - 存档备份：手动或定时备份，下载、上传、恢复
@@ -39,11 +39,11 @@
 **配置**
 
 - GameUserSettings.ini、Game.ini、Engine.ini 和启动参数按用途分组统一编辑（倍率、繁殖、建筑、PvP、地图专属选项等），可以跨分组搜索，也可以直接改文本
-- 玩家和恐龙的属性倍率用表格编辑；图纸、等级经验、按生物的伤害和抗性、生物替换和生成权重、按资源的采集量、制作材料、堆叠上限、补给箱内容、刷新点等覆盖项不用手写，从生物和物品列表里搜索选择。列表从这台服务器自己的游戏文件里读出，包括加载的 Mod；ASE 有中英文名称，ASA 只有由类名整理出的名称
+- 玩家和恐龙的属性倍率用表格编辑；图纸、等级经验、按生物的伤害和抗性、生物替换和生成权重、按资源的采集量、制作材料、堆叠上限、补给箱内容、刷新点等覆盖项不用手写，从生物和物品列表里搜索选择。列表从这台服务器自己的游戏文件里读出，包括加载的 Mod；生存进化（ASE）有中英文名称，生存飞升（ASA）只有由类名整理出的名称
 - 欢迎消息和广播用颜色编辑器：选中文字点颜色，不用手写 RichColor 标记
 - 配置导出为文件、从文件导入，或一次复制到多台服务器（可以只选游戏设置、启动参数、Mod 等部分，不覆盖名称、端口和管理员密码）
-- Mod 管理：ASE 显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod，支持 Total Conversion Mod，可以清理不再使用的 Mod；填写自己的 Steam Web API Key 后能在管理端里浏览、搜索创意工坊；ASA 填 CurseForge 项目 ID
-- 插件：ASE 用 ArkApi（内置 3.56），ASA 用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
+- Mod 管理：生存进化（ASE）显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod，支持 Total Conversion Mod，可以清理不再使用的 Mod；填写自己的 Steam Web API Key 后能在管理端里浏览、搜索创意工坊；生存飞升（ASA）填 CurseForge 项目 ID
+- 插件：生存进化（ASE）用 ArkApi（内置 3.56），生存飞升（ASA）用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
 
 **arkfgf.com**（需要用 Steam 登录绑定 [arkfgf.com](https://arkfgf.com) 账号）
 
@@ -260,13 +260,13 @@ MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理
 
 **能在 Windows / macOS 的 Docker Desktop 上运行吗？** 可以，`docker-compose.yml` 不用改。Docker Desktop 读写 `./data` 要经过文件共享，下载约 20 GB 的服务端文件会非常慢，所以管理端会自动把新服务器的服务端文件放进 Docker 自己的卷里，存档、配置、插件和备份仍在 `./data`。执行 `docker compose down` 后再启动会换一个新卷，管理端会自动把服务端文件复制过去。不需要时设置 `SERVER_FILES_VOLUME=off`。
 
-**用的是哪些镜像？** 管理端是 [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander)。ASE 服务器默认用原生 Linux 版服务端 `tbro98/ase-server:linux`，启用 ArkApi 时用 `tbro98/ase-server:proton`（GE-Proton 运行 Windows 版）；ASA 服务器用 `tbro98/asa-server:proton`。服务器用到的镜像还没下载时，启动时自动下载。
+**用的是哪些镜像？** 管理端是 [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander)。生存进化（ASE）服务器默认用原生 Linux 版服务端 `tbro98/ase-server:linux`，启用 ArkApi 时用 `tbro98/ase-server:proton`（GE-Proton 运行 Windows 版）；生存飞升（ASA）服务器用 `tbro98/asa-server:proton`。服务器用到的镜像还没下载时，启动时自动下载。
 
 **怎么让服务器有更新时自动更新？** 在服务器详情页的「定时任务」里添加「有更新时更新」，例如每 30 分钟检查一次。没有新版本时什么都不做；有新版本时先在游戏里广播倒计时（可以设置没人在线时直接执行），再停服、只更新有变化的游戏本体或 Mod，然后重新启动。也可以在「管理」标签里手动「检查更新」。
 
 **怎么设置管理员和白名单？** 在服务器详情页的「玩家」标签里编辑管理员、专属加入和满员可进三个名单。专属加入名单要在「编辑设置 → 网络 → 连接」里打开「只允许白名单玩家」才生效；管理员和专属加入名单重启后生效，满员可进名单立即生效。
 
-**ASA 服务器怎么进？** ASA 没有查询端口，也不在 Steam 的服务器列表里。玩家在游戏内的服务器列表里搜索名称，或者在控制台输入 `open IP:端口`。
+**生存飞升（ASA）服务器怎么进？** 生存飞升（ASA）没有查询端口，也不在 Steam 的服务器列表里。玩家在游戏内的服务器列表里搜索名称，或者在控制台输入 `open IP:端口`。
 
 ## 界面截图
 

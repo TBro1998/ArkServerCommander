@@ -15,7 +15,7 @@ Want a feature, or think something should come sooner? Please open an [issue](ht
 - 🌍 One-click publishing to the [arkfgf.com](https://arkfgf.com) server list, published automatically when the server starts
 - 🔗 P2P rooms: players can join through ARKFGF Player Tools even without a public IP
 - 🧩 Plugin catalog: install and update ASE (ArkApi) and ASA (AsaApi) plugins from ark-server-api.com in one click, with a tree editor for config.json
-- 🕹️ Choice of game version (official release / preaquatica)
+- 🕹️ Choice of game version (Snail Aquatica (361) / Wildcard Original (358))
 - ⬆️ One-click update of the commander itself from the settings page
 
 ## Near-term: Verify in Real Environments
@@ -24,12 +24,12 @@ These features are implemented but have only been tested against mocks or on loc
 
 - [ ] Server list publishing, arkfgf.com account linking and P2P rooms (including multiple servers in one room) against the live website
 - [ ] Native Linux server image, and switching a server between Linux and Proton
-- [ ] Whether preaquatica works with the Linux server and with ArkApi
+- [ ] Whether Wildcard Original (358) works with the Linux server and with ArkApi
 - [ ] The full one-click commander update flow on Linux (compose-created containers, registry mirrors, rollback)
 - [ ] Whether the game finishes saving within the 30 seconds `docker stop` allows
 - [ ] The player portal end to end on Linux (image pull, port mapping, ArkShop config from a real server)
 - [ ] Player list files, the RCON commands behind player actions and the overrides (supply crates, spawn containers and so on) on a real server
-- [ ] Save data with real saves that have tribes and tamed creatures (ASE Snail and Wildcard branches, ASA, including player and tribe data stored inside the save)
+- [ ] Save data with real saves that have tribes and tamed creatures (ASE Snail Aquatica (361) and Wildcard Original (358), ASA, including player and tribe data stored inside the save)
 
 Plus a leftover security item:
 

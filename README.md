@@ -29,7 +29,7 @@
 - One-click start / stop / restart and automatic restart on crash. See the current stage (downloading, installing mods, loading, joinable), online players and CPU / memory / disk at a glance
 - Scheduled tasks: restart, backup (keep a number of copies or a number of days), update, update when available, wipe, command, start / stop
 - Shutdown countdowns: broadcast a countdown in game before stopping, restarting or updating, with your own messages and reason; run right away when nobody is online; cancel at any time
-- One-click server and mod updates, or update on every start; or check Steam and the Workshop on a schedule and only count down, update and restart when something is new; choose the game version (Snail Aquatica / Wildcard Original)
+- One-click server and mod updates, or update on every start; or check Steam and the Workshop on a schedule and only count down, update and restart when something is new; choose the game version (Snail Aquatica (361) / Wildcard Original (358))
 - Live logs (server output, ShooterGame.log, plugin logs) and an RCON console: run commands, broadcast, save the world
 - Player management: online players and players from the save in one list; message, rename, kick, kill, ban and unban; edit the admin, exclusive-join (whitelist) and join-when-full lists
 - Save backups: manual or scheduled, download, upload, restore
