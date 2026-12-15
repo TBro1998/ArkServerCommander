@@ -243,6 +243,8 @@ Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Playe
 
 Turn it on under "Player portal" in the top navigation. The default port is 8090 (TCP; open it in your firewall). Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
 
+ASE players can sign in with Steam to see their ArkShop balance, total spent and remaining kit uses in their profile. Commander reads the default SQLite file or uses the plugin's existing MySQL or MariaDB settings. Maps that share a player table show the same balance. For external databases, check that Commander can reach the configured host and port and that the plugin account can read the player table.
+
 ### Agent access (MCP)
 
 1. Open "Settings → Agent access (MCP)", enter a token name and click "Create" (turn on "Read-only" for an agent that should only look). The token is shown only once
