@@ -2,7 +2,7 @@
 
 [English](ROADMAP.md) | 中文
 
-这里列出 ARK Server Commander 接下来打算做的事。没有固定日期，按优先级分为近期、中期和远期，顺序可能会随反馈调整。每个版本具体改了什么见 [Releases](https://github.com/TBro1998/ArkServerCommander/releases)。
+这里列出 arkfgf开服器接下来打算做的事。没有固定日期，按优先级分为近期、中期和远期，顺序可能会随反馈调整。每个版本具体改了什么见 [Releases](https://github.com/TBro1998/ArkServerCommander/releases)。
 
 想要某个功能、或者觉得哪项应该先做，欢迎提 [Issue](https://github.com/TBro1998/ArkServerCommander/issues)。
 
@@ -27,7 +27,7 @@
 - [ ] 通配符原版（358）在 Linux 版服务端和 ArkApi 下是否可用
 - [ ] 管理端一键更新在 Linux 上的完整流程（compose 创建的容器、镜像加速器、回滚）
 - [ ] 停服时游戏能否在 `docker stop` 的 30 秒内完成存档
-- [ ] 玩家站在 Linux 上的完整流程（拉取镜像、端口映射、读取真实服务器的 ArkShop 配置）
+- [ ] 本服大厅在 Linux 上的完整流程（拉取镜像、端口映射、读取真实服务器的 ArkShop 配置）
 - [ ] 名单文件、玩家操作的 RCON 命令、自定义覆盖项（补给箱、刷新点等）在真实服务器上的效果
 - [ ] 存档数据：用有部落、驯养恐龙的真实存档验证（生存进化（ASE）蜗牛海洋正式版（361）和通配符原版（358）、生存飞升（ASA），包括存在存档里的玩家和部落档案）
 
@@ -46,4 +46,4 @@
 ## 远期
 
 - [ ] ☸️ 多主机管理：一个管理端管理多台机器上的服务器
-- [x] 👥 玩家使用界面：玩家站有公告、服务器状态和 ArkShop 商店，玩家工具可以直接查看
+- [x] 👥 玩家使用界面：本服大厅有公告、服务器状态和 ArkShop 商店，玩家工具可以直接查看

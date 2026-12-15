@@ -1,6 +1,6 @@
 <p align="center"><img src="images/icon.png" width="96" alt="ARKFGF"></p>
 
-<h1 align="center">ARK Server Commander</h1>
+<h1 align="center">arkfgf开服器</h1>
 
 <p align="center">
   <a href="README.md">English</a> | 中文
@@ -50,7 +50,7 @@
 
 - **发布到服务器列表**：一个开关把有公网 IP 的服务器放进 [arkfgf.com/ase/servers](https://arkfgf.com/ase/servers)
 - **P2P 联机房**：没有公网 IP 也能开服，玩家在 [arkfgf.com/rooms](https://arkfgf.com/rooms) 用 [ARKFGF 玩家工具](https://github.com/TBro1998/ArkPlayerTools) 直连进服。一台服务器只能在「发布到服务器列表」和「P2P 联机房」中选一个
-- **玩家站**：给玩家看的网页，有公告、服务器状态和设置、服主写的规则和指南、ArkShop 商店，玩家用 Steam 登录后能看到自己的点数；玩家工具可以直接打开
+- **本服大厅**：给玩家看的网页，有公告、服务器状态和设置、服主写的规则和指南、ArkShop 商店，玩家用 Steam 登录后能看到自己的点数；玩家工具可以直接打开
 
 **其他**
 
@@ -69,7 +69,7 @@
 
 ### 一键安装
 
-不想手动装 Docker 的话，可以用一键脚本：自动安装运行环境（Linux 上是 Docker，Windows 上是 WSL 和 Docker Desktop），在国内网络下自动配置 Docker 镜像加速，然后启动 Commander。已经装好的组件会跳过，已有的镜像加速配置和 `docker-compose.yml` 不会被覆盖。
+不想手动装 Docker 的话，可以用一键脚本：自动安装运行环境（Linux 上是 Docker，Windows 上是 WSL 和 Docker Desktop），在国内网络下自动配置 Docker 镜像加速，然后启动开服器。已经装好的组件会跳过，已有的镜像加速配置和 `docker-compose.yml` 不会被覆盖。
 
 Linux（用 root 或 sudo）：
 
@@ -129,7 +129,7 @@ sudo docker compose up -d
 
 1. 在开始菜单搜索 PowerShell，右键「以管理员身份运行」，执行 `wsl --install`，完成后重启电脑。
 2. 从 [Docker 官网](https://www.docker.com/products/docker-desktop/) 下载并安装 Docker Desktop，保留「Use WSL 2 instead of Hyper-V」的勾选。打开它并同意协议（要求登录时可以跳过），等左下角显示 Engine running。建议在 Settings → General 里勾选开机自动启动。
-3. 打开普通的 PowerShell（不用管理员），把下面整段粘贴执行。它会在 `D:\ArkCommander` 写好 docker-compose.yml 并启动 Commander（没有 D 盘就把两处 `D:\` 改成 `C:\`）：
+3. 打开普通的 PowerShell（不用管理员），把下面整段粘贴执行。它会在 `D:\ArkCommander` 写好 docker-compose.yml 并启动开服器（没有 D 盘就把两处 `D:\` 改成 `C:\`）：
 
 ```powershell
 New-Item -ItemType Directory -Force -Path D:\ArkCommander | Out-Null
@@ -155,7 +155,7 @@ docker compose up -d
 
 注意：
 
-- 开服期间 Docker Desktop 必须开着，电脑也不能睡眠；退出 Docker Desktop 会让 Commander 和 ARK 服务器一起停止。
+- 开服期间 Docker Desktop 必须开着，电脑也不能睡眠；退出 Docker Desktop 会让开服器和 ARK 服务器一起停止。
 - 第一次启动要下载约 20 GB 的服务端文件，在 Windows 上比 Linux 慢。管理端会自动把服务端文件放进 Docker 自己的卷里加速，存档、配置和备份在 `D:\ArkCommander\data`。
 - 同一个局域网的朋友，在游戏控制台输入 `open <你的局域网 IP>:7777`（在 PowerShell 里执行 `ipconfig` 查看 IPv4 地址）；自己电脑上的游戏用 `open 127.0.0.1:7777`。不在同一个网络、又没有公网 IP 的话，用「P2P 联机房」，见下面的使用说明。
 - WSL 默认最多只用一半内存，16 GB 的电脑开方舟服务器会比较紧：在 `%UserProfile%\.wslconfig` 里写入 `[wsl2]` 和 `memory=12GB` 两行，再在 PowerShell 里执行 `wsl --shutdown` 并重新打开 Docker Desktop。
@@ -178,7 +178,7 @@ docker compose up -d
 
 ### HTTPS（可选）
 
-管理界面默认走 HTTP。想加密又没有域名的，可以在 Commander 旁边跑一个 Caddy，用服务器 IP 的自签名证书：
+管理界面默认走 HTTP。想加密又没有域名的，可以在开服器旁边跑一个 Caddy，用服务器 IP 的自签名证书：
 
 - 一键安装：Linux 把命令末尾换成 `sudo HTTPS=1 bash`；Windows 先在 PowerShell 里运行 `$env:ARK_HTTPS=1`，再粘贴安装命令。只对新安装生效：已有的 `docker-compose.yml` 不会改，要切换先删掉它（`data` 里的数据不受影响）。
 - 手动安装：用下面的 `docker-compose.yml`，在同一个文件夹放下面的 `Caddyfile`，用 `sudo docker compose --profile https up -d` 启动：
@@ -226,22 +226,22 @@ volumes:
 }
 ```
 
-然后用 `https://<服务器 IP>` 打开，安全组放行 TCP 80 和 443。浏览器第一次会提示证书不受信任，点「继续访问」即可。这种部署下 Commander 自己不映射端口，管理界面只能经 HTTPS 访问。有自己的域名和证书的，用默认的 HTTP 部署，自己配反向代理，并设置 `COOKIE_SECURE=true`。
+然后用 `https://<服务器 IP>` 打开，安全组放行 TCP 80 和 443。浏览器第一次会提示证书不受信任，点「继续访问」即可。这种部署下开服器自己不映射端口，管理界面只能经 HTTPS 访问。有自己的域名和证书的，用默认的 HTTP 部署，自己配反向代理，并设置 `COOKIE_SECURE=true`。
 
 ## 使用说明
 
 ### 发布到服务器列表
 
 - 查询端口（UDP）要能从公网访问，网站会用它确认服务器
-- Commander 只在服务器启动、可以连接后发布一次，不上报在线人数；在线状态和人数由网站自动获取
+- 开服器只在服务器启动、可以连接后发布一次，不上报在线人数；在线状态和人数由网站自动获取
 
 ### P2P 联机房
 
-在服务器详情页打开「P2P 联机房」后，Commander 会运行一个 EasyTier 节点，玩家用玩家工具加入房间后直连到这个节点，流量不经过中转。一个管理端的所有联机服务器在同一个房间里，玩家加入一次就能连任意一台；可以在管理端踢出和封禁房间里的玩家。
+在服务器详情页打开「P2P 联机房」后，开服器会运行一个 EasyTier 节点，玩家用玩家工具加入房间后直连到这个节点，流量不经过中转。一个管理端的所有联机服务器在同一个房间里，玩家加入一次就能连任意一台；可以在管理端踢出和封禁房间里的玩家。
 
-### 玩家站
+### 本服大厅
 
-在顶部导航「玩家站」里打开，默认端口 8090（TCP，要在防火墙放行）。可以发布公告、写规则和指南页面、选择显示哪些服务器。玩家站运行在单独的受限容器里，只能读取管理端为它生成的数据。
+在顶部导航「本服大厅」里打开，默认端口 8090（TCP，要在防火墙放行）。可以发布公告、写规则和指南页面、选择显示哪些服务器。本服大厅运行在单独的受限容器里，只能读取管理端为它生成的数据。
 
 ### Agent 接入（MCP）
 
@@ -312,4 +312,4 @@ MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理
 - 服主 QQ 群：953242676
 - 或者在本仓库提 [Issue](https://github.com/TBro1998/ArkServerCommander/issues)
 
-ARK、方舟是 Studio Wildcard 的商标。ARK Server Commander 是第三方工具，和 Studio Wildcard 没有关联。
+ARK、方舟是 Studio Wildcard 的商标。arkfgf开服器是第三方工具，和 Studio Wildcard 没有关联。
