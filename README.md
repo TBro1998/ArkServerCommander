@@ -253,7 +253,7 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 ## FAQ
 
-**How do I update Commander?** In "Settings → About", click "Check for updates", then "Update now". The page is unavailable for about a minute and reloads when done; running ARK servers and P2P rooms keep running, and if the new version doesn't start properly the previous one is restored. One-click update requires `tbro98/arkservercommander:latest` with `/var/run/docker.sock` mounted. If you pinned a version, run `docker compose pull && docker compose up -d` in the folder with `docker-compose.yml`.
+**How do I update Commander?** Click the version or update notice in the upper right to read the release notes and see the release date. Click "Update now" to start. On older versions, check for updates in Settings → About. The page is unavailable for about a minute and reloads when done; running ARK servers and P2P rooms keep running, and if the new version doesn't start properly the previous one is restored. One-click update requires `tbro98/arkservercommander:latest` with `/var/run/docker.sock` mounted. If you pinned a version, change the image tag first, then run `docker compose pull && docker compose up -d` in the folder with `docker-compose.yml`.
 
 **How do I update the ARK server images?** Under "Images" on the home page, click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Server files, saves and configs live in volumes, so nothing is lost or downloaded again.
 
