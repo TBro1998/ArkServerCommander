@@ -44,6 +44,7 @@
 - Export a config to a file, import it from a file, or copy it to several servers at once (pick game settings, launch arguments, mods and more; names, ports and admin passwords are never overwritten)
 - Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods, total conversion mods, clean up mods that are no longer used; with your own Steam Web API key, browse and search the Workshop in Commander; CurseForge project IDs for ASA
 - Plugins: ArkApi for ASE (3.56 built in) and AsaApi for ASA, enabled per server. Install and update plugins from ark-server-api.com through the plugin catalog or upload a zip; edit config.json in the browser
+  - For ASE, open Plugins → Browse plugins → ArkFGF Store. Install free plugins directly or select Buy license. Link the Steam account used for purchase in Settings, then return and select Install purchased. If the account lacks a valid license, Commander opens the product page. Get your code from [My licenses](https://store.arkfgf.com/licenses) and follow the plugin instructions. Back up first if an existing plugin uses the same folder.
 
 **arkfgf.com** (sign in with Steam to link an [arkfgf.com](https://arkfgf.com/en) account)
 

@@ -44,6 +44,7 @@
 - 配置导出为文件、从文件导入，或一次复制到多台服务器（可以只选游戏设置、启动参数、Mod 等部分，不覆盖名称、端口和管理员密码）
 - Mod 管理：生存进化（ASE）显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod，支持 Total Conversion Mod，可以清理不再使用的 Mod；填写自己的 Steam Web API Key 后能在管理端里浏览、搜索创意工坊；生存飞升（ASA）填 CurseForge 项目 ID
 - 插件：生存进化（ASE）用 ArkApi（内置 3.56），生存飞升（ASA）用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
+  - ASE 在「插件 → 浏览插件 → ArkFGF 商城」可直接安装免费插件。「购买授权」打开对应商品页。付费后在设置里绑定购买使用的 Steam 账号，回到商城标签点「已购安装」。缺少有效授权时会自动打开商品页。请在[我的授权](https://store.arkfgf.com/licenses)领取授权码并按插件说明配置。安装到同名目录会替换原插件，请先备份。
 
 **arkfgf.com**（需要用 Steam 登录绑定 [arkfgf.com](https://arkfgf.com) 账号）
 
