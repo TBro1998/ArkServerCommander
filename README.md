@@ -241,9 +241,9 @@ Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Playe
 
 ### Player portal
 
-Turn it on under "Player portal" in the top navigation. The default port is 8090 (TCP; open it in your firewall). Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
+The player portal is free. You can use it without linking a Steam account or entering a license key. Turn it on under "Player portal" in the top navigation. The default port is 8090 (TCP; open it in your firewall). Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
 
-For ASE online top-ups, activate the separate top-up license in the portal settings. Enter the public HTTPS directory containing `mapi.php` and `api.php` for an MD5-compatible Epay gateway, your merchant ID and key. Select the payment methods enabled on your account. Save the settings to try a real CNY 0.01 payment. Test payments award no points. Configure your points packages before enabling payments. Earlier orders use their original merchant after a gateway change.
+For ASE online top-ups, link the purchasing Steam account in Settings and activate the separate top-up license in the portal settings. Enter the public HTTPS directory containing `mapi.php` and `api.php` for an MD5-compatible Epay gateway, your merchant ID and key. Select the payment methods enabled on your account. Save the settings to try a real CNY 0.01 payment. Test payments award no points. Configure your points packages before enabling payments. Earlier orders use their original merchant after a gateway change.
 
 ASE players can sign in with Steam to see their ArkShop balance, total spent and remaining kit uses in their profile. Commander reads the default SQLite file or uses the plugin's existing MySQL or MariaDB settings. Maps that share a player table show the same balance. For external databases, check that Commander can reach the configured host and port and that the plugin account can read the player table.
 
