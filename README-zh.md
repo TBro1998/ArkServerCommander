@@ -89,7 +89,7 @@ iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/in
 - Windows Server 2022 / 2025 也能用脚本安装 Docker Desktop，但它不在 Docker 官方支持范围内；云服务器还要云厂商开启嵌套虚拟化。Windows Server 上更推荐直接用 Linux 云服务器。
 - 默认安装在 `/opt/ark-commander`（Linux）或 `D:\ArkCommander`（Windows，没有 D 盘时用 `C:\ArkCommander`）。
 - 脚本改不了云厂商控制台的安全组，云服务器需要自己放行端口，见 [新手安装教程](https://arkfgf.com/commander/install)。
-- 想让管理界面走 HTTPS，见下面的「HTTPS（可选）」。
+- 推荐使用默认的 HTTPS 保护管理员密码和会话。请使用 Docker Compose 2.23.1 或更新版本。
 - 脚本跑不通时，按下面的步骤手动安装。
 
 ### 启动
@@ -101,18 +101,44 @@ services:
   ark-commander:
     image: tbro98/arkservercommander:latest
     container_name: ark-commander
-    ports:
-      # 网页端口，可以改成别的
-      - "8080:8080"
+    environment:
+      - COOKIE_SECURE=true
     volumes:
-      # 数据库、登录密钥、服务器文件、存档和备份
       - ./data:/data
-      # 管理端要用宿主机的 Docker 创建和管理服务器容器
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-    # 内存上限；扫描服务端文件产生的缓存可回收
     mem_limit: 1024m
     privileged: true
+  caddy:
+    image: caddy:2-alpine
+    container_name: ark-commander-caddy
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+configs:
+  caddyfile:
+    content: |
+      {
+          https_port 8443
+          default_sni localhost
+          auto_https disable_redirects
+      }
+
+      localhost, :8443 {
+          tls internal
+          reverse_proxy ark-commander:8080
+      }
 ```
 
 在这个目录里执行：
@@ -121,7 +147,7 @@ services:
 sudo docker compose up -d
 ```
 
-然后用浏览器打开 `http://<服务器 IP>:8080`。第一次打开会进入初始化页面，设置管理员账号和密码后登录，点「新建服务器」就能开服。
+然后用浏览器打开 `https://<服务器 IP>:8443`。第一次打开会进入初始化页面，设置管理员账号和密码后登录，点「新建服务器」就能开服。
 
 ### Windows 上安装（Docker Desktop）
 
@@ -139,19 +165,49 @@ services:
   ark-commander:
     image: tbro98/arkservercommander:latest
     container_name: ark-commander
-    ports:
-      - "8080:8080"
+    environment:
+      - COOKIE_SECURE=true
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     mem_limit: 1024m
     privileged: true
+  caddy:
+    image: caddy:2-alpine
+    container_name: ark-commander-caddy
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+configs:
+  caddyfile:
+    content: |
+      {
+          https_port 8443
+          default_sni localhost
+          auto_https disable_redirects
+      }
+
+      localhost, :8443 {
+          tls internal
+          reverse_proxy ark-commander:8080
+      }
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
 ```
 
-4. 浏览器打开 `http://localhost:8080`，设置管理员账号和密码后登录，点「新建服务器」。
+4. 浏览器打开 `https://localhost:8443`，设置管理员账号和密码后登录，点「新建服务器」。
 
 注意：
 
@@ -176,57 +232,11 @@ docker compose up -d
 | `JWT_SECRET` | 登录密钥，默认自动生成，一般不用设置 |
 | `LOG_LEVEL` | 日志级别：`debug` / `info` / `warn` / `error` |
 
-### HTTPS（可选）
+### HTTPS 和已有部署迁移
 
-管理界面默认走 HTTP。想加密又没有域名的，可以在开服器旁边跑一个 Caddy，用服务器 IP 的自签名证书：
+新安装由 Caddy 提供 HTTPS 入口。默认使用 TCP 8443。自定义端口时，Linux 将安装命令末尾改成 sudo WEB_PORT=9443 bash，Windows 在安装前执行 $env:ARK_WEB_PORT=9443。手动部署把 8443:8443 改成 9443:8443，放行 TCP 9443 后打开 https://服务器IP:9443。首次打开时，浏览器可能提示本地证书不受信任。Caddy 默认给 localhost 签发证书，使用 IP 访问时也会提示名称不匹配。请核对证书后再登录，长期公网访问推荐使用域名和受信任的证书。
 
-- 一键安装：Linux 把命令末尾换成 `sudo HTTPS=1 bash`；Windows 先在 PowerShell 里运行 `$env:ARK_HTTPS=1`，再粘贴安装命令。只对新安装生效：已有的 `docker-compose.yml` 不会改，要切换先删掉它（`data` 里的数据不受影响）。
-- 手动安装：用下面的 `docker-compose.yml`，在同一个文件夹放下面的 `Caddyfile`，用 `sudo docker compose --profile https up -d` 启动：
-
-```yml
-services:
-  ark-commander:
-    image: tbro98/arkservercommander:latest
-    container_name: ark-commander
-    environment:
-      - COOKIE_SECURE=true
-    volumes:
-      - ./data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
-    restart: unless-stopped
-    mem_limit: 1024m
-    privileged: true
-  caddy:
-    image: caddy:alpine
-    container_name: ark-commander-caddy
-    profiles: ["https"]
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - ark-commander
-volumes:
-  caddy_data:
-  caddy_config:
-```
-
-```
-:443 {
-    tls internal
-    reverse_proxy ark-commander:8080
-}
-:80 {
-    redir https://{host}:443
-}
-```
-
-然后用 `https://<服务器 IP>` 打开，安全组放行 TCP 80 和 443。浏览器第一次会提示证书不受信任，点「继续访问」即可。这种部署下开服器自己不映射端口，管理界面只能经 HTTPS 访问。有自己的域名和证书的，用默认的 HTTP 部署，自己配反向代理，并设置 `COOKIE_SECURE=true`。
+一键脚本沿用已有配置。旧部署请先备份 docker-compose.yml 和 data，在原目录合并上面的配置，保留自定义挂载和环境变量，移除管理端的 8080 公网映射，确认所选端口可用后运行 docker compose up -d。使用自己的反向代理时，可在新装时将 Linux 命令结尾改为 sudo HTTPS=0 bash，或在 Windows 安装前运行 $env:ARK_HTTPS=0。限制 HTTP 源站仅供代理访问，并设置 COOKIE_SECURE=true。
 
 ## 使用说明
 
@@ -241,7 +251,7 @@ volumes:
 
 ### 本服大厅
 
-本服大厅免费开放，无需绑定服主 Steam 账号或输入授权码。在顶部导航「本服大厅」里打开，默认端口 8090（TCP，要在防火墙放行）。可以发布公告、写规则和指南页面、选择显示哪些服务器。本服大厅运行在单独的受限容器里，只能读取管理端为它生成的数据。
+本服大厅免费开放，无需绑定服主 Steam 账号或输入授权码。在顶部导航「本服大厅」里打开，访问地址留空时默认使用 HTTPS（TCP 8090），请放行实际设置的端口。推荐用 HTTPS 保护登录和聊天。将带 #tls-sha256= 的完整链接分享给玩家工具，浏览器首次打开时核对证书指纹。使用自己的反向代理时，填写对外 HTTPS 地址，代理通过 HTTP 连接大厅。可以发布公告、写规则和指南页面、选择显示哪些服务器。本服大厅运行在单独的受限容器里，只能读取管理端为它生成的数据。
 
 为 ASE 开通在线充值时，先在开服器设置中绑定购买时的 Steam 账号，再在「本服大厅 → 在线充值」激活充值授权。在「自定义易支付网关」中填写兼容易支付 MD5 协议的 `mapi.php` 和 `api.php` 所在的公网 HTTPS 目录，填入商户 ID 和密钥，勾选已开通的支付方式。保存后可发起 0.01 元测试支付，实际扣款，测试单不发点数。配置点数套餐后再开放充值。切换网关后，旧订单继续使用原商户查单。
 
@@ -250,7 +260,7 @@ ASE 玩家用 Steam 登录后，在「我的」查看 ArkShop 点数、累计消
 ### Agent 接入（MCP）
 
 1. 打开「设置 → Agent 接入（MCP）」，填写令牌名称后点「创建」（只想让 Agent 查看时打开「只读」）。令牌只显示一次
-2. 创建令牌后，弹窗里有一段现成的话，直接复制发给你的个人 Agent（Hermes、Openclaw、豆包、DeepSeek 等），它会自己把这个 MCP 服务加进去。也可以手动添加：地址是 `http://<主机>:8080/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <令牌>`，设置页还有可以复制的 JSON 配置
+2. 创建令牌后，弹窗里有一段现成的话，直接复制发给你的个人 Agent（Hermes、Openclaw、豆包、DeepSeek 等），它会自己把这个 MCP 服务加进去。也可以手动添加：地址是 `https://<主机>:8443/mcp`（Streamable HTTP），请求头带 `Authorization: Bearer <令牌>`，设置页还有可以复制的 JSON 配置
 3. 在同一页面撤销令牌后立即失效
 
 MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理后面，因为每次请求都带着令牌。

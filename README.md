@@ -89,7 +89,7 @@ Notes:
 - The script also installs Docker Desktop on Windows Server 2022 / 2025, though Docker does not officially support it there; on a cloud server the provider must also enable nested virtualization. A Linux cloud server is usually the better choice.
 - The default install folder is `/opt/ark-commander` on Linux and `D:\ArkCommander` on Windows (`C:\ArkCommander` if there is no D: drive).
 - The script cannot change your hosting provider's security group, so on a cloud server you still need to open the ports yourself; see the [beginner install guide](https://arkfgf.com/en/commander/install).
-- To use HTTPS for the web panel, see "HTTPS (optional)" below.
+- Use the default HTTPS setup to protect admin credentials and sessions. Use Docker Compose 2.23.1 or later.
 - If the script fails, install manually with the steps below.
 
 ### Start
@@ -101,18 +101,44 @@ services:
   ark-commander:
     image: tbro98/arkservercommander:latest
     container_name: ark-commander
-    ports:
-      # Web UI port; change it if you like
-      - "8080:8080"
+    environment:
+      - COOKIE_SECURE=true
     volumes:
-      # Database, login secret, server files, saves and backups
       - ./data:/data
-      # Commander uses the host's Docker to create and manage server containers
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-    # Memory limit; the file cache from scanning server files is reclaimable
     mem_limit: 1024m
     privileged: true
+  caddy:
+    image: caddy:2-alpine
+    container_name: ark-commander-caddy
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+configs:
+  caddyfile:
+    content: |
+      {
+          https_port 8443
+          default_sni localhost
+          auto_https disable_redirects
+      }
+
+      localhost, :8443 {
+          tls internal
+          reverse_proxy ark-commander:8080
+      }
 ```
 
 Then run in that folder:
@@ -121,7 +147,7 @@ Then run in that folder:
 sudo docker compose up -d
 ```
 
-Open `http://<server IP>:8080` in a browser. The first visit takes you to the setup page; create the admin account, sign in and click "New server".
+Open `https://<server IP>:8443` in a browser. The first visit takes you to the setup page; create the admin account, sign in and click "New server".
 
 ### Install on Windows (Docker Desktop)
 
@@ -139,19 +165,49 @@ services:
   ark-commander:
     image: tbro98/arkservercommander:latest
     container_name: ark-commander
-    ports:
-      - "8080:8080"
+    environment:
+      - COOKIE_SECURE=true
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     mem_limit: 1024m
     privileged: true
+  caddy:
+    image: caddy:2-alpine
+    container_name: ark-commander-caddy
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - ark-commander
+volumes:
+  caddy_data:
+  caddy_config:
+configs:
+  caddyfile:
+    content: |
+      {
+          https_port 8443
+          default_sni localhost
+          auto_https disable_redirects
+      }
+
+      localhost, :8443 {
+          tls internal
+          reverse_proxy ark-commander:8080
+      }
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
 ```
 
-4. Open `http://localhost:8080` in a browser, create the admin account, sign in and click "New server".
+4. Open `https://localhost:8443` in a browser, create the admin account, sign in and click "New server".
 
 Notes:
 
@@ -176,57 +232,11 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 | `JWT_SECRET` | Login secret, generated automatically; normally leave it unset |
 | `LOG_LEVEL` | Log level: `debug` / `info` / `warn` / `error` |
 
-### HTTPS (optional)
+### HTTPS and migration
 
-The web panel uses plain HTTP by default. To encrypt it without a domain, run Caddy next to Commander with a self-signed certificate for the server's IP:
+New installs use Caddy. The default port is TCP 8443. For a custom port, end the Linux command with sudo WEB_PORT=9443 bash or run $env:ARK_WEB_PORT=9443 before Windows setup. For manual setup change 8443:8443 to 9443:8443 and allow TCP 9443. Caddy issues a local certificate for localhost. Browsers may report an unknown issuer and a name mismatch when connecting by IP. Verify the certificate before signing in. For public access use a domain with a trusted certificate.
 
-- One-click install: on Linux change the end of the command to `sudo HTTPS=1 bash`; on Windows run `$env:ARK_HTTPS=1` in PowerShell first, then paste the command. This only applies to a new install: an existing `docker-compose.yml` is left as it is, so delete it first to switch (your data in `data` is not affected).
-- Manual install: use this `docker-compose.yml`, put the `Caddyfile` below in the same folder, and start with `sudo docker compose --profile https up -d`:
-
-```yml
-services:
-  ark-commander:
-    image: tbro98/arkservercommander:latest
-    container_name: ark-commander
-    environment:
-      - COOKIE_SECURE=true
-    volumes:
-      - ./data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
-    restart: unless-stopped
-    mem_limit: 1024m
-    privileged: true
-  caddy:
-    image: caddy:alpine
-    container_name: ark-commander-caddy
-    profiles: ["https"]
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - ark-commander
-volumes:
-  caddy_data:
-  caddy_config:
-```
-
-```
-:443 {
-    tls internal
-    reverse_proxy ark-commander:8080
-}
-:80 {
-    redir https://{host}:443
-}
-```
-
-Then open `https://<server IP>` and open TCP 80 and 443 in the security group. The browser warns about the certificate the first time; choose to continue. Commander itself has no port mapping here, so the panel is only reachable through HTTPS. If you have your own domain and certificate, keep the default HTTP install, put your own reverse proxy in front and set `COOKIE_SECURE=true`.
+Setup reuses existing files. Back up docker-compose.yml and data, merge the example in the original directory, keep your custom mounts and settings, remove the public 8080 mapping, check the selected port and run docker compose up -d. For your own proxy, end the Linux install command with sudo HTTPS=0 bash or run $env:ARK_HTTPS=0 before Windows setup. Restrict the HTTP origin to the proxy and set COOKIE_SECURE=true.
 
 ## Usage notes
 
@@ -241,7 +251,7 @@ Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Playe
 
 ### Player portal
 
-The player portal is free. You can use it without linking a Steam account or entering a license key. Turn it on under "Player portal" in the top navigation. The default port is 8090 (TCP; open it in your firewall). Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
+The player portal is free. You can use it without linking a Steam account or entering a license key. Turn it on under "Player portal" in the top navigation. Leave the address blank for HTTPS on TCP 8090. Allow the configured port and share the full #tls-sha256= link with Player Tools. Verify the certificate fingerprint in your browser. For a custom proxy enter the public HTTPS URL and forward to the portal over HTTP. Post announcements, write rules and guide pages and choose which servers to show. The portal runs in its own restricted container and can only read the data Commander prepares for it.
 
 For ASE online top-ups, link the purchasing Steam account in Settings and activate the separate top-up license in the portal settings. Enter the public HTTPS directory containing `mapi.php` and `api.php` for an MD5-compatible Epay gateway, your merchant ID and key. Select the payment methods enabled on your account. Save the settings to try a real CNY 0.01 payment. Test payments award no points. Configure your points packages before enabling payments. Earlier orders use their original merchant after a gateway change.
 
@@ -250,7 +260,7 @@ ASE players can sign in with Steam to see their ArkShop balance, total spent and
 ### Agent access (MCP)
 
 1. Open "Settings → Agent access (MCP)", enter a token name and click "Create" (turn on "Read-only" for an agent that should only look). The token is shown only once
-2. When the token is created, the dialog shows a ready-made message. Copy it and send it to your personal agent (Hermes, Openclaw, Doubao, DeepSeek, etc.) and the agent adds the MCP server itself. You can also add it by hand: URL `http://<host>:8080/mcp` (Streamable HTTP) with an `Authorization: Bearer <token>` header; the settings page also has a ready-to-copy JSON config
+2. When the token is created, the dialog shows a ready-made message. Copy it and send it to your personal agent (Hermes, Openclaw, Doubao, DeepSeek, etc.) and the agent adds the MCP server itself. You can also add it by hand: URL `https://<host>:8443/mcp` (Streamable HTTP) with an `Authorization: Bearer <token>` header; the settings page also has a ready-to-copy JSON config
 3. Revoke a token on the same page and it stops working immediately
 
 MCP uses the same port as the web UI. If it is reachable from the internet, put it behind an HTTPS reverse proxy, because the token is sent with every request.
