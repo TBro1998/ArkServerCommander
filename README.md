@@ -25,7 +25,7 @@
 **Hosting and operations**
 
 - Each server runs in its own Docker container. Choose ASE or ASA when you create it; clusters (cross-server transfers) are supported
-- Server files and mods are downloaded on first start and kept when a container is recreated; new servers copy server files from one that is already installed
+- Versions with Share server files reuse matching local game builds and ASE Workshop sets by default for new servers
 - One-click start / stop / restart and automatic restart on crash. See the current stage (downloading, installing mods, loading, joinable), online players and CPU / memory / disk at a glance
 - Scheduled tasks: restart, backup (keep a number of copies or a number of days), update, update when available, wipe, command, start / stop
 - Shutdown countdowns: broadcast a countdown in game before stopping, restarting or updating, with your own messages and reason; run right away when nobody is online; cancel at any time
@@ -213,7 +213,7 @@ docker compose up -d
 Notes:
 
 - Docker Desktop must stay running while you host, and the PC must not sleep; quitting Docker Desktop stops Commander and the ARK servers.
-- The first start downloads about 20 GB of server files, slower on Windows than on Linux. Commander keeps the server files in a Docker volume to speed this up; saves, settings and backups live in `D:\ArkCommander\data`.
+- The first start downloads about 20 GB of server files, slower on Windows than on Linux. Commander can share game resources through Docker images and store private files in a Docker volume; saves, settings and backups live in `D:\ArkCommander\data`.
 - Friends on the same home network type `open <your LAN IP>:7777` in the game console (run `ipconfig` in PowerShell to find the IPv4 address); on the same PC use `open 127.0.0.1:7777`. For friends elsewhere when you have no public IP, use a P2P room, see Usage notes below.
 - WSL uses at most half of your RAM by default, which is tight for ARK on a 16 GB PC: put `[wsl2]` and `memory=12GB` on two lines in `%UserProfile%\.wslconfig`, run `wsl --shutdown` in PowerShell, then reopen Docker Desktop.
 
@@ -286,11 +286,13 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 **How do I update Commander?** Click the version or update notice in the upper right to read the release notes and see the release date. Click "Update now" to start. On older versions, check for updates in Settings → About. The page is unavailable for about a minute and reloads when done; running ARK servers and P2P rooms keep running, and if the new version doesn't start properly the previous one is restored. One-click update requires `tbro98/arkservercommander:latest` with `/var/run/docker.sock` mounted. If you pinned a version, change the image tag first, then run `docker compose pull && docker compose up -d` in the folder with `docker-compose.yml`.
 
-**How do I update the ARK server images?** Under "Images" on the home page, click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Server files, saves and configs live in volumes, so nothing is lost or downloaded again.
+**How do I update the ARK server images?** Under "Images" on the home page, click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Saves and settings live in volumes. Shared servers prepare a new game image when the runtime changes.
 
-**Where is my data, and how do I back it up?** Everything is under `./data`: each server's saves, configs, plugins and server files in `data/servers/<id>/`, backups in `data/backups/<id>/`. Back up, download and restore from the "Backups" tab of a server, or add a scheduled backup under "Schedules". Data is kept when you delete a server unless you choose otherwise.
+**Can multiple maps share game files?** In versions with Share server files, new servers use it by default. Stop existing servers, enable it under Manage and start them again. Allow temporary storage for a full download and image creation. Matching games, branches and runtimes reuse builds. Updating one server leaves the others on their current builds. Matching ASE Workshop sets share layers. Manual uploads and ASA CurseForge mods stay private. Migration removes identical static copies. Custom resources stay in the original folder. Disable sharing and start the server to restore missing files and use those edits. Home shows estimated disk savings.
 
-**Does it run on Docker Desktop (Windows / macOS)?** Yes, without changing `docker-compose.yml`. Docker Desktop reaches `./data` through file sharing, which makes downloading ~20 GB of server files very slow, so Commander keeps the server files of new servers in a Docker volume while saves, configs, plugins and backups stay in `./data`. After `docker compose down` the next start gets a new volume and Commander copies the server files over automatically. Set `SERVER_FILES_VOLUME=off` to turn this off.
+**Where is my data, and how do I back it up?** Shared files live in local Docker images. By default, each server keeps saves, configs and plugins in `data/servers/<id>/`, backups in `data/backups/<id>/`. Back up, download and restore from the "Backups" tab of a server, or add a scheduled backup under "Schedules". Data is kept when you delete a server unless you choose otherwise.
+
+**Does it run on Docker Desktop (Windows / macOS)?** Yes, without changing `docker-compose.yml`. Docker Desktop reaches `./data` through file sharing, which makes downloading ~20 GB of server files very slow, so Commander keeps private files in a Docker volume while saves, configs, plugins and backups stay in `./data`. After `docker compose down` the next start gets a new volume and Commander copies the server files over automatically. Set `SERVER_FILES_VOLUME=off` to turn this off.
 
 **Which images are used?** Commander itself is [`tbro98/arkservercommander`](https://hub.docker.com/r/tbro98/arkservercommander). ASE servers use the native Linux server `tbro98/ase-server:linux` by default and `tbro98/ase-server:proton` (Windows server under GE-Proton) when ArkApi is enabled; ASA servers use `tbro98/asa-server:proton`. Missing images are downloaded when a server needs them.
 
