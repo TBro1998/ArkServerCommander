@@ -18,7 +18,9 @@
 
 > ⚠️ The project is still in development and some features have only been verified in test environments. Try it on a test server first.
 
-![Home: servers, online players, resource usage, images and disk](images/home.png)
+In versions with Host resources, sign in to Servers. Open Players online for a cross-server roster and unique Steam account count. Group players by game, map or cluster. Online history starts after upgrading and shows peaks for all servers or one server over 1 hour, 24 hours or 7 days. Search, filter, sort or start multiple stopped servers. Open Host resources for images, databases and disk usage.
+
+![Home in earlier versions](images/home.png)
 
 ## Features
 
@@ -298,9 +300,9 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 **How do I update Commander?** Click the version or update notice in the upper right to read the release notes and see the release date. Click "Update now" to start. On older versions, check for updates in Settings → About. The page is unavailable for about a minute and reloads when done; running ARK servers and P2P rooms keep running, and if the new version doesn't start properly the previous one is restored. One-click update requires `tbro98/arkservercommander:latest` with `/var/run/docker.sock` mounted. If you pinned a version, change the image tag first, then run `docker compose pull && docker compose up -d` in the folder with `docker-compose.yml`.
 
-**How do I update the ARK server images?** Under "Images" on the home page, click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Saves and settings live in volumes. Shared servers prepare a new game image when the runtime changes.
+**How do I update the ARK server images?** In Image management under Host resources (Home on earlier versions), click "Check for updates", then "Update". Either update the image only (running servers switch on their next start) or restart running servers right away. Saves and settings live in volumes. Shared servers prepare a new game image when the runtime changes.
 
-**Can multiple maps share game files?** In versions with Share server files, new servers use it by default. Stop existing servers, enable it under Manage and start them again. Allow temporary storage for a full download and image creation. Matching games, branches and runtimes reuse builds. Updating one server leaves the others on their current builds. Matching ASE Workshop sets share layers. Manual uploads and ASA CurseForge mods stay private. Migration removes identical static copies. Custom resources stay in the original folder. Disable sharing and start the server to restore missing files and use those edits. Home shows estimated disk savings.
+**Can multiple maps share game files?** In versions with Share server files, new servers use it by default. Stop existing servers, enable it under Manage and start them again. Allow temporary storage for a full download and image creation. Matching games, branches and runtimes reuse builds. Updating one server leaves the others on their current builds. Matching ASE Workshop sets share layers. Manual uploads and ASA CurseForge mods stay private. Migration removes identical static copies. Custom resources stay in the original folder. Disable sharing and start the server to restore missing files and use those edits. Host resources (Home on earlier versions) shows estimated disk savings.
 
 **Where is my data, and how do I back it up?** Shared files live in local Docker images. By default, each server keeps saves, configs and plugins in `data/servers/<id>/`, backups in `data/backups/<id>/`. Back up, download and restore from the "Backups" tab of a server, or add a scheduled backup under "Schedules". Data is kept when you delete a server unless you choose otherwise.
 
