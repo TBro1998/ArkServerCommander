@@ -18,7 +18,13 @@
 
 > ⚠️ The project is still in development and some features have only been verified in test environments. Try it on a test server first.
 
-In versions with Host resources, sign in to Servers. Open Players online for a cross-server roster and unique Steam account count. Group players by game, map or cluster. Online history starts after upgrading and shows peaks for all servers or one server over 1 hour, 24 hours or 7 days. Search, filter, sort or start multiple stopped servers. Open Host resources for images, databases and disk usage.
+Open Servers after signing in. Where available, Players across servers lists each connection with its current map, server and platform ID. Search by player, map, server or ID. Select a row to open player management on that server. Each server card shows its player count. Open Host resources for images, databases and disk usage.
+
+Select Maintenance to find servers with game, mod or image updates or pending settings. Each server counts once. Select Servers with issues to review problems. Select the active filter again to see all servers. You can start multiple stopped servers together. Cluster IDs are masked by default. Use the eye icon to show or hide an ID.
+
+Expand Operations to compare hourly peaks today, yesterday and a week ago. Check the all-time peak, unique players, new and returning accounts and average play time. Select one server or all servers for the last hour, 24 hours or 7 days. Activity tracking starts after upgrading. Minute samples count a platform ID once across maps. Accounts seen for the first time today count as new, and accounts seen on an earlier day count as returning.
+
+Maintenance calendar lists the next run of each maintenance task. Stability shows availability, unexpected exits and restarts over 24 hours. Backups flags failures, missing backups and backups older than 24 hours. Resources charts CPU, memory and disk space and estimates days left after at least one day of growth. Commerce shows today’s paid top-ups, credit spending, shop orders and draw participants.
 
 ![Home in earlier versions](images/home.png)
 
@@ -282,7 +288,9 @@ Link the purchasing Steam account in Settings and activate the key under Player 
 
 **Prize draw**. Choose the cost in game coins or portal credits. Coins use the ArkShop or TBroShop balance on the character’s current visible ASE server at draw time. The default SQLite database or MySQL/MariaDB with InnoDB requires read, write and table creation permissions. Configure rewards independently of shop kits. Add coins, credits, items or tamed creatures. Items and creatures require TBroExtendedRcon on the receiving server. Search game assets or paste full blueprint paths, set amounts, quality or levels, enter weights, enable the draw and save. Weights of 3 and 1 give odds of 75% and 25%.
 
-For coins, join the server first. Sign in with Steam and open Prize draw to check your balance, cost and odds. Select Draw once. The pointer stops on the winning card. Coins and credits are added automatically. For items and creatures select Claim in game on the result or in My rewards. If you are offline, your prize stays available until you join a supported server and claim it. Refresh after changing maps. Claims remain available when draws are paused.
+When Add pool is available, each pool has its own name, switch, cost and rewards. Existing prizes appear in the default pool. Set either the daily limit or guarantee to 0 to disable it. For a guarantee of 10, mark featured rewards. After nine misses, the tenth draw uses only their weights. Any featured win resets the count. Daily limits reset at midnight UTC+8 and guarantee progress carries over. Each pool tracks progress per wallet, shared across maps for credits and per shop database for coins. Turn on Enable prize draw and Enable pool, then select Save all pools.
+
+For coins, join the server first. Sign in with Steam and open Prize draw. Pick a pool to check your balance, cost, remaining draws and next draw odds. Select Draw once. The pointer stops on the winning card. Coins and credits are added automatically. For items and creatures select Claim in game on the result or in My rewards. If you are offline, your prize stays available until you join a supported server and claim it. Refresh after changing maps. Claims remain available when draws are paused.
 
 **Online top-ups**. Enter the public HTTPS directory containing `mapi.php` and `api.php` for an MD5-compatible Epay gateway, your merchant ID and key. Select the payment methods enabled on your account. Save the settings to try a real CNY 0.01 payment. Test payments award no points. Players can purchase portal credits, coins or configured VIP plans under Online top-ups. Coins go to the character’s current visible ASE shop server at delivery. Offline orders wait for the player to join. Earlier orders use the server chosen at checkout. In Orders, tick the checkbox to show orders awaiting payment for over 24 hours. Earlier orders use their original merchant after a gateway change.
 
