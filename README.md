@@ -256,6 +256,8 @@ Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Playe
 
 ### Player portal
 
+**Portal background.** Requires Commander 0.4.4 and Player Portal 0.6.17 or later. In Player Portal → Settings → Site profile, click Upload image and choose a JPG, PNG or WebP up to 10 MB. Check the preview and click Save or Save and enable. The portal centers, crops and darkens the image to fill each player's screen. Use a landscape image with the subject near the center. Choose Replace image or Restore default and save to change or remove it. Portal exports include the saved image. Importing a configuration without one restores the default.
+
 **Move to a new machine.** Click Export config in the old portal to download a JSON file with saved site details, server visibility, news, guides, chat commands, rankings, products, activities, redemption codes, prize pools and top-up plans. Create the game servers on the new machine, select Import, review the summary and optionally include the address and port. Replace and import overwrites the target portal settings and pages. Visibility and VIP delivery follow same-game servers with matching names unique on both machines. Review the other servers and reassign VIP delivery as needed.
 
 The target keeps its portal on/off state, license and payment merchant settings. Check plugins, licenses and merchant details before re-enabling premium features individually. Back up and move player balances, orders, claims, season history and chat separately.
