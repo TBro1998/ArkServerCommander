@@ -298,7 +298,9 @@ For coins, join the server first. Sign in with Steam and open Prize draw. Pick a
 
 **Online top-ups**. Enter the public HTTPS directory containing `mapi.php` and `api.php` for an MD5-compatible Epay gateway, your merchant ID and key. Select the payment methods enabled on your account. Save the settings to try a real CNY 0.01 payment. Test payments award no points. Players can purchase portal credits, coins or configured VIP plans under Online top-ups. Coins go to the character’s current visible ASE shop server at delivery. Offline orders wait for the player to join. Earlier orders use the server chosen at checkout. In Orders, tick the checkbox to show orders awaiting payment for over 24 hours. Earlier orders use their original merchant after a gateway change.
 
-ASE players can sign in with Steam to see their ArkShop balance, total spent and remaining kit uses in their profile. Commander reads the default SQLite file or uses the plugin's existing MySQL or MariaDB settings. Maps that share a player table show the same balance. For external databases, check that Commander can reach the configured host and port and that the plugin account can read the player table.
+ASE players can sign in with Steam, select a map in **Store** and use the refresh button next to **My coins** to update their balance and kit uses. Item details also show the balance. The profile lists total spent and remaining kit uses. If the balance is unavailable, enter the command shown in the store in game chat (default `/points`).
+
+ArkShop and TBroShop support queries from the default SQLite file, MySQL and MariaDB. Starting with Commander 0.4.7 and Player Portal 0.6.19, the portal can also read coins, total spent and kit uses using the existing TBroShop PostgreSQL settings. Check that Commander can reach the database and that the plugin account can read the player table. PostgreSQL table names are case-sensitive and default to `ArkShopPlayers`. Maps that share a player table show the same balance.
 
 ### Agent access (MCP)
 
