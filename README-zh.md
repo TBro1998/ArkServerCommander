@@ -46,6 +46,7 @@
 - Mod 管理：生存进化（ASE）显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod，支持 Total Conversion Mod，可以清理不再使用的 Mod；填写自己的 Steam Web API Key 后能在管理端里浏览、搜索创意工坊；生存飞升（ASA）填 CurseForge 项目 ID
 - 插件：生存进化（ASE）用 ArkApi（内置 3.56），生存飞升（ASA）用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
   - 插件可以随包提供 `config.form.json`。从 ark-server-api.com 插件目录安装的插件缺少随包表单时，打开配置会自动从商城获取匹配的表单并检查更新。表单页签显示版本，浏览器会缓存已下载的表单。支持 ArkShop 和 Permissions。
+  - Commander 0.4.2 起，TBroShop 0.2 优先使用 `ArkShop/config.form.json`。旧安装缺少该文件时，开启在线目录并打开插件配置即可从商城获取表单。离线更新只需从 TBroShop 包中复制表单文件，保留现有 `config.json` 和玩家数据库。
   - 在「插件」中打开 TBroTribeSync 0.7 的配置，可用表单填写授权码、设置部落同步选项、选择已部署的 PostgreSQL 或手动填写连接。每个集群共用一个独立数据库。保存后在 RCON 执行 `TribeSync.Reload` 和 `TribeSync.Status`。
   - ASE 停服后，打开「插件 → 浏览插件 → ArkFGF 商城」可直接安装免费插件。付费插件点「购买授权」进入商品页。在设置中绑定持有授权的 Steam 账号，刷新商城列表，找到标有「已授权」的插件，点「一键下载安装」。若显示「已购安装」，点它验证并安装。安装到同名目录会替换原插件，请先备份。按插件说明配置授权码。[我的授权](https://store.arkfgf.com/licenses)
 
