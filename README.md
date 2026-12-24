@@ -375,6 +375,8 @@ MCP uses the same port as the web UI. If it is reachable from the internet, put 
 
 ## Feedback
 
+[Join the server owners’ group on KOOK](https://kook.vip/uYuJOJ) (group ID 44818276).
+
 Open an [issue](https://github.com/TBro1998/ArkServerCommander/issues) in this repository.
 
 ARK is a trademark of Studio Wildcard. ARK Server Commander is a third-party tool and is not affiliated with Studio Wildcard.

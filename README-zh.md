@@ -376,6 +376,7 @@ MCP 和网页用同一个端口。暴露在公网时请放在 HTTPS 反向代理
 ## 反馈
 
 - 服主 QQ 群：953242676
+- [加入服主 KOOK 群](https://kook.vip/uYuJOJ)（群 ID 44818276）
 - 或者在本仓库提 [Issue](https://github.com/TBro1998/ArkServerCommander/issues)
 
 ARK、方舟是 Studio Wildcard 的商标。arkfgf开服器是第三方工具，和 Studio Wildcard 没有关联。
