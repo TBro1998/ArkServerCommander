@@ -254,6 +254,12 @@ Setup reuses existing files. Back up docker-compose.yml and data, merge the exam
 
 ## Usage notes
 
+### Download proxy
+
+On versions with Download proxy, update the corresponding game image under Host resources → Image management. Open Settings → Download proxy, choose SOCKS5 or HTTP and enter an IPv4 address or hostname and port reachable from Docker. For a proxy on the Docker host, use `host.docker.internal` and allow access from the Docker network. Enter both username and password if authentication is required.
+
+Select ASE / ASA server downloads or ASE Workshop mods, test the connection to the Steam CDN and save. The settings apply to the next download across all servers, including shared files. Direct retry is optional. Player traffic, ASA CurseForge mods and Docker image pulls use their own connections.
+
 ### Publishing to the server list
 
 - The query port (UDP) must be reachable from the internet; the website uses it to confirm the server
