@@ -35,6 +35,7 @@ Maintenance calendar lists the next run of each maintenance task. Stability show
 - Each server runs in its own Docker container. Choose ASE or ASA when you create it; clusters (cross-server transfers) are supported
 - Versions with Share server files reuse matching local game builds and ASE Workshop sets by default for new servers
 - One-click start / stop / restart and automatic restart on crash. See the current stage (downloading, installing mods, loading, joinable), online players and CPU / memory / disk at a glance
+- 100% CPU represents one logical CPU. On supported ASE images, look for `[Performance]` in container logs for setup and game startup times, CPU quota and the sync backend reported by Wine. Supported Commander builds keep a separate Proton prefix for each ASE server with ArkApi and reuse it across container recreation.
 - Scheduled tasks: restart, backup (keep a number of copies or a number of days), update, update when available, wipe, command, start / stop
 - Shutdown countdowns: broadcast a countdown in game before stopping, restarting or updating, with your own messages and reason; run right away when nobody is online; cancel at any time
 - One-click server and mod updates, or update on every start; or check Steam and the Workshop on a schedule and only count down, update and restart when something is new; choose the game version (Snail Aquatica (361) / Wildcard Original (358))
@@ -242,6 +243,7 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 | `BACKUP_DIR` | Backup folder, `/data/backups` by default |
 | `HOST_DATA_DIR` | Absolute host path of `./data`. Usually detected automatically; set it only if startup asks you to |
 | `SERVER_FILES_VOLUME` | `auto` (default) / `on` / `off`: keep server files in a Docker volume, see the FAQ |
+| `ASE_FORCE_LOG_FLUSH` | Defaults to `1`. Set to `0` to disable automatic per-line log flushing on supported ASE images. Recreate Commander and restart the server from the panel. Log output may be delayed |
 | `ARKFGF_API` | Set to `off` to turn off the arkfgf.com account, publishing, P2P rooms and the plugin catalog |
 | `JWT_SECRET` | Login secret, generated automatically; normally leave it unset |
 | `LOG_LEVEL` | Log level: `debug` / `info` / `warn` / `error` |
