@@ -276,6 +276,15 @@ Select ASE / ASA server downloads or ASE Workshop mods, test the connection to t
 
 Turn on "P2P room" on a server's page and Commander runs an EasyTier node. Players who join the room with Player Tools connect directly to that node; traffic is not relayed. All P2P servers of one Commander share one room, so players join once and can reach any of them. You can kick and ban room members from Commander.
 
+### Operations and player services
+
+On versions with **Operations**, update Commander and the Player Portal together. Choose ASE or ASA, look up a character or platform ID, add private notes, handle requests and send mail. Under Moderation, select a single map or all maps for the game. You can warn, kick, ban or unban a player. Timed bans queue an unban at expiry. Offline maps wait until the server returns. Sent indicates command delivery. Check the effect in game.
+
+- Sign in to **Player services → Requests** to ask for help, report a player, appeal or apply for the allowlist. ASA players link their EOS ID first. Support staff can take requests, reply, leave internal notes and close tickets. Approval by the owner or a moderator adds the player to the map's exclusive join list on next server start. Enable exclusive joining in the server's network settings to restrict entry.
+- Owners can send mail to multiple platform IDs. ASE premium supports credit attachments and existing event rewards. Claim attachments under **Player services → Mail**. Collect game items from Inventory while online on the target map. Owners and finance staff can review credit flows, balances, payments and market sales under Economy.
+- Use Maintenance to schedule one-time tasks, review unexpected exits and publish notices. Events supports limited signups and polls. Owners can broadcast titles on a selected map or set its game clock to 8 AM if yes wins at expiry. Closing early cancels the time change.
+- Add support, moderator, operator or finance accounts under Staff. They use the regular sign-in page. Owners can reassign or disable accounts and review who submitted panel changes, when, the target and the HTTP result under Audit.
+
 ### Player portal
 
 With matching versions of Commander and the portal, hosts can run ASE and ASA at `/ase` and `/asa` with one deployment and Steam sign-in. Choose a game to edit its site information, background, news, pages, commands and rankings. Copy site details and the background from the other game if needed. Publish games automatically based on visible servers or select one. Chat histories are separate. Hosts can relay new public text messages between games.
