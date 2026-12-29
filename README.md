@@ -87,7 +87,9 @@ New to Linux or Docker? Follow the [beginner install guide](https://arkfgf.com/e
 
 ### One-click install
 
-The one-click script installs Docker on Linux or WSL and Docker Desktop on Windows, sets up a registry mirror when needed and starts Commander. Enter the Commander HTTPS port when prompted or press Enter for **8443**. Open the address printed by setup.
+Setup first asks for the installation path. Enter a full path or press Enter for the default. Linux uses `/opt/ark-commander`. Windows uses `D:\ArkCommander` or `C:\ArkCommander` without a local D: drive. Choose the original folder when redeploying.
+
+The one-click script installs Docker on Linux or WSL and Docker Desktop on Windows, sets up a registry mirror when needed and starts Commander. Windows setup remembers the folder across restarts. Enter the Commander HTTPS port when prompted or press Enter for **8443**. Open the address printed by setup.
 
 Running setup again in the same installation directory prompts for the port again, backs up the old configuration as `docker-compose.yml.bak.*` and generates a new file. It recreates the containers and reuses the `data` folder. Merge any custom mounts and environment variables from the backup.
 

@@ -87,7 +87,9 @@
 
 ### 一键安装
 
-一键脚本会自动安装运行环境（Linux 上是 Docker，Windows 上是 WSL 和 Docker Desktop），在国内网络下自动配置 Docker 镜像加速，然后启动开服器。按提示输入开服器的 HTTPS 端口，直接按回车使用 **8443**。安装结束后按脚本显示的地址访问。
+脚本先询问安装路径。输入完整路径，或按回车使用默认目录。Linux 默认用 `/opt/ark-commander`，Windows 默认用 `D:\ArkCommander`，没有本地 D 盘时用 `C:\ArkCommander`。重新部署请选择原目录。
+
+一键脚本会自动安装运行环境（Linux 上是 Docker，Windows 上是 WSL 和 Docker Desktop），在国内网络下自动配置 Docker 镜像加速，然后启动开服器。Windows 重启后会沿用所选路径。按提示输入开服器的 HTTPS 端口，直接按回车使用 **8443**。安装结束后按脚本显示的地址访问。
 
 在原安装目录重新部署时，脚本会再次询问端口，备份原配置为 `docker-compose.yml.bak.*`，再生成新配置、重建容器并复用 `data` 目录。手动添加的挂载和环境变量需从备份中合并。
 
