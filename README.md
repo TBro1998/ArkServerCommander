@@ -302,9 +302,9 @@ On versions with **Operations**, update Commander and the Player Portal together
 
 With matching versions of Commander and the portal, hosts can run ASE and ASA at `/ase` and `/asa` with one deployment and Steam sign-in. Choose a game to edit its site information, background, news, pages, commands and rankings. Copy site details and the background from the other game if needed. Publish games automatically based on visible servers or select one. Chat histories are separate. Hosts can relay new public text messages between games.
 
-ASA players join a server, select it in their profile, enter their EOS ID and confirm the private code sent in game. This requires RCON private messaging by EOS ID. Survivor and tribe maps use the latest saved data. Automatic delivery, the credit shop, top-ups and VIP currently require ASE.
-
 With Commander 0.4.24 and Player Portal 0.6.26 or later, ASE players can sign in with their in-game Steam account and open **Me → Tribe log**. Search the latest 200 synced events by source server or text and refresh even while offline. Hosts need ArkApi, TBroTribeSync 0.7 or 0.8 with `SyncLogs` enabled, and a PostgreSQL connection accessible to Commander. After creating a survivor or changing tribes, wait for the save and tribe membership to sync.
+
+ASA players join a server, select it in their profile, enter their EOS ID and confirm the private code sent in game. This requires RCON private messaging by EOS ID. Survivor and tribe maps use the latest saved data. Automatic delivery, the credit shop, top-ups and VIP currently require ASE.
 
 **Portal background.** Requires Commander 0.4.4 and Player Portal 0.6.17 or later. In Player Portal → Settings → Site profile, click Upload image and choose a JPG, PNG or WebP up to 10 MB. Check the preview and click Save or Save and enable. The portal centers, crops and darkens the image to fill each player's screen. Use a landscape image with the subject near the center. Choose Replace image or Restore default and save to change or remove it. Portal exports include the saved image. Importing a configuration without one restores the default.
 
