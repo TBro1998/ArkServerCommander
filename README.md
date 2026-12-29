@@ -87,7 +87,9 @@ New to Linux or Docker? Follow the [beginner install guide](https://arkfgf.com/e
 
 ### One-click install
 
-If you would rather not install Docker by hand, use the one-click script. It installs the runtime environment (Docker on Linux; WSL and Docker Desktop on Windows), sets up a Docker registry mirror automatically when Docker Hub is hard to reach from your network, then starts Commander. Components that are already installed are skipped, and an existing registry mirror setting or `docker-compose.yml` is never overwritten.
+The one-click script installs Docker on Linux or WSL and Docker Desktop on Windows, sets up a registry mirror when needed and starts Commander. Enter the Commander HTTPS port when prompted or press Enter for **8443**. Open the address printed by setup.
+
+Running setup again in the same installation directory prompts for the port again, backs up the old configuration as `docker-compose.yml.bak.*` and generates a new file. It recreates the containers and reuses the `data` folder. Merge any custom mounts and environment variables from the backup.
 
 Linux (as root or with sudo):
 
@@ -262,7 +264,7 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 
 New installs use Caddy. The default port is TCP 8443. For a custom port, end the Linux command with sudo WEB_PORT=9443 bash or run $env:ARK_WEB_PORT=9443 before Windows setup. For manual setup change 8443:8443 to 9443:8443 and allow TCP 9443. Caddy issues a local certificate for localhost. Browsers may report an unknown issuer and a name mismatch when connecting by IP. Verify the certificate before signing in. For public access use a domain with a trusted certificate.
 
-Setup reuses existing files. Back up docker-compose.yml and data, merge the example in the original directory, keep your custom mounts and settings, remove the public 8080 mapping, check the selected port and run docker compose up -d. For your own proxy, end the Linux install command with sudo HTTPS=0 bash or run $env:ARK_HTTPS=0 before Windows setup. Restrict the HTTP origin to the proxy and set COOKIE_SECURE=true.
+For manual migration, back up docker-compose.yml and data, merge the example in the original directory, keep your custom mounts and settings, remove the public 8080 mapping, check the selected port and run docker compose up -d. For your own proxy, end the Linux install command with sudo HTTPS=0 bash or run $env:ARK_HTTPS=0 before Windows setup. Restrict the HTTP origin to the proxy and set COOKIE_SECURE=true.
 
 ## Usage notes
 
@@ -301,6 +303,8 @@ On versions with **Operations**, update Commander and the Player Portal together
 With matching versions of Commander and the portal, hosts can run ASE and ASA at `/ase` and `/asa` with one deployment and Steam sign-in. Choose a game to edit its site information, background, news, pages, commands and rankings. Copy site details and the background from the other game if needed. Publish games automatically based on visible servers or select one. Chat histories are separate. Hosts can relay new public text messages between games.
 
 ASA players join a server, select it in their profile, enter their EOS ID and confirm the private code sent in game. This requires RCON private messaging by EOS ID. Survivor and tribe maps use the latest saved data. Automatic delivery, the credit shop, top-ups and VIP currently require ASE.
+
+With Commander 0.4.24 and Player Portal 0.6.26 or later, ASE players can sign in with their in-game Steam account and open **Me → Tribe log**. Search the latest 200 synced events by source server or text and refresh even while offline. Hosts need ArkApi, TBroTribeSync 0.7 or 0.8 with `SyncLogs` enabled, and a PostgreSQL connection accessible to Commander. After creating a survivor or changing tribes, wait for the save and tribe membership to sync.
 
 **Portal background.** Requires Commander 0.4.4 and Player Portal 0.6.17 or later. In Player Portal → Settings → Site profile, click Upload image and choose a JPG, PNG or WebP up to 10 MB. Check the preview and click Save or Save and enable. The portal centers, crops and darkens the image to fill each player's screen. Use a landscape image with the subject near the center. Choose Replace image or Restore default and save to change or remove it. Portal exports include the saved image. Importing a configuration without one restores the default.
 
