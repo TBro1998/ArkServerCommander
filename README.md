@@ -121,6 +121,9 @@ services:
     container_name: ark-commander
     environment:
       - COOKIE_SECURE=true
+      - DESK_AI_URL
+      - DESK_AI_MODEL
+      - DESK_AI_KEY
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
@@ -185,6 +188,9 @@ services:
     container_name: ark-commander
     environment:
       - COOKIE_SECURE=true
+      - DESK_AI_URL
+      - DESK_AI_MODEL
+      - DESK_AI_KEY
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
@@ -241,6 +247,7 @@ Add them under `environment` in `docker-compose.yml`; none are required:
 | Variable | Description |
 | --- | --- |
 | `COOKIE_SECURE` | Set to `true` when you use HTTPS. Leave it unset for plain HTTP, otherwise you can't sign in |
+| `DESK_AI_URL`, `DESK_AI_MODEL`, `DESK_AI_KEY` | Full Chat Completions endpoint, model name and optional provider key for the portal assistant. Set both the URL and model to enable AI. |
 | `PUBLIC_HOST` | The public address (IP or domain) players connect to. Detected automatically when unset |
 | `CONTAINER_TZ` | Time zone of the ARK server containers, `Asia/Shanghai` by default; applies to new or recreated containers |
 | `BACKUP_DIR` | Backup folder, `/data/backups` by default |
@@ -284,6 +291,10 @@ On versions with **Operations**, update Commander and the Player Portal together
 - Owners can send mail to multiple platform IDs. ASE premium supports credit attachments and existing event rewards. Claim attachments under **Player services → Mail**. Collect game items from Inventory while online on the target map. Owners and finance staff can review credit flows, balances, payments and market sales under Economy.
 - Use Maintenance to schedule one-time tasks, review unexpected exits and publish notices. Events supports limited signups and polls. Owners can broadcast titles on a selected map or set its game clock to 8 AM if yes wins at expiry. Closing early cancels the time change.
 - Add support, moderator, operator or finance accounts under Staff. They use the regular sign-in page. Owners can reassign or disable accounts and review who submitted panel changes, when, the target and the HTTP result under Audit.
+- In versions with custom permissions, grant profiles, tickets and evidence, allowlist decisions, moderation, events or global finance separately. Leaving maps empty grants all maps. Choosing specific maps limits access to those maps. Finance requires global access.
+- Under Requests, attach one PNG, JPEG or WebP screenshot up to 10 MB. Ask about rules, announcements, rates and mods, or choose Continue with staff to review and submit a ticket. Search runs locally by default. With AI enabled, the selected provider receives the question and public excerpts. Local search takes over if the provider is unavailable. For existing installations, list the three variable names above under Commander’s `environment`, supply values through the deployment environment and run `docker compose up -d`.
+- In Events, owners can schedule XP, harvesting or taming rates for one map. Allow at least five minutes and avoid overlaps on the same map. Running maps restart after a one-minute countdown to apply and restore rates. Empty maps can restart immediately. Cancelling the countdown defers that change until the next start. Stopped maps use the applicable rate at startup. The latest base settings apply after the event.
+- World objectives add up online player minutes on the chosen map. Five players online for 12 minutes each contribute 60 minutes. Once the goal is reached, each contributor receives one mail. ASE premium supports a credit reward per contributor. Closing early or missing the goal cancels rewards.
 
 ### Player portal
 

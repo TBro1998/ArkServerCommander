@@ -4,6 +4,9 @@ services:
     container_name: ark-commander
     environment:
       - COOKIE_SECURE=true
+      - DESK_AI_URL
+      - DESK_AI_MODEL
+      - DESK_AI_KEY
       - CURSEFORGE_API_KEY=${CURSEFORGE_API_KEY:-}
     volumes:
       - ./data:/data

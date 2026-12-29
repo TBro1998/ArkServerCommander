@@ -121,6 +121,9 @@ services:
     container_name: ark-commander
     environment:
       - COOKIE_SECURE=true
+      - DESK_AI_URL
+      - DESK_AI_MODEL
+      - DESK_AI_KEY
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
@@ -185,6 +188,9 @@ services:
     container_name: ark-commander
     environment:
       - COOKIE_SECURE=true
+      - DESK_AI_URL
+      - DESK_AI_MODEL
+      - DESK_AI_KEY
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
@@ -241,6 +247,7 @@ docker compose up -d
 | 变量 | 说明 |
 | --- | --- |
 | `COOKIE_SECURE` | 通过 HTTPS 访问时设为 `true`，纯 HTTP 访问时不要设置，否则无法登录 |
+| `DESK_AI_URL`、`DESK_AI_MODEL`、`DESK_AI_KEY` | 本服客服可选的 Chat Completions 完整请求地址、模型名和服务密钥。地址和模型名同时设置后启用 AI，密钥按服务商要求提供。 |
 | `PUBLIC_HOST` | 玩家连接用的公网地址（IP 或域名）。不设置时自动探测公网 IP |
 | `CONTAINER_TZ` | ARK 服务器容器的时区，默认 `Asia/Shanghai`，只对新建或重建的容器生效 |
 | `BACKUP_DIR` | 存档备份目录，默认 `/data/backups` |
@@ -284,6 +291,10 @@ docker compose up -d
 - 在「邮件与补偿」填入一个或多个平台 ID。启用 ASE 增值授权后可附点券或复用活动奖励。玩家在「玩家服务 → 邮件」领取，游戏物品进入「我的物品」，在线后在目标地图领取。服主和财务可在「经济分析」查看点券流入流出、余额排行、充值及市场成交。
 - 在「维护与事故」安排一次性任务、查看意外退出、发布通知。「活动与投票」支持限额报名和投票。服主可选择单张地图广播标题，或在投票到期且赞成多于反对时把该地图的游戏时间调至早上 8 点。提前结束会取消调时。
 - 在「管理员」添加客服、游戏管理员、活动运营或财务子账号。子账号从开服器登录页进入对应工作区。服主可更新权限、停用账号，在「操作审计」查看管理端写入请求的操作人、时间、目标和结果。
+- 在支持自定义权限的版本里，可逐项授权档案、工单与证据、白名单审批、处罚、活动和全局财务。地图留空代表全部。勾选地图后仅能操作指定地图，财务只支持全局授权。
+- 「工单与申请」支持附一张 10 MB 以内的 PNG、JPEG 或 WebP 截图。先提问可查本服规则、公告、倍率和 Mod，点「转人工工单」后确认内容再提交。默认本地检索。启用 AI 后，玩家提出的问题和相关公开资料会发往服主配置的服务，服务不可用时回到本地检索。旧部署请在开服器的 `environment` 中逐行加入上表三个变量名，值由部署环境提供，运行 `docker compose up -d` 应用设置。
+- 服主在「活动与投票」选择单张地图，发布经验、采集或驯服的限时倍率。活动至少持续 5 分钟，同一地图的时段需错开。切换倍率时，运行中的地图倒计时一分钟后重启，无人时可直接重启。取消倒计时会将这次变更延至下次启动。停服中的地图下次启动时按当前时段加载，活动结束后恢复最新基础配置。
+- 「世界任务」按指定地图的累计在线人分钟计算。例如 5 人各在线 12 分钟，合计贡献 60 人分钟。达标后每位有贡献的玩家收到一封邮件。开启 ASE 增值授权后可设置每人奖励点券，提前结束或超时未达标则取消奖励。
 
 ### 本服大厅
 
