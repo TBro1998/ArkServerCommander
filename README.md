@@ -48,6 +48,8 @@ Maintenance calendar lists the next run of each maintenance task. Stability show
 **Configuration**
 
 - GameUserSettings.ini, Game.ini, Engine.ini and launch arguments in one editor grouped by purpose (rates, breeding, structures, PvP, map-specific options and more), with search across groups and a raw text view
+- In **Advanced → Config files**, select a GameUserSettings.ini section to edit it or choose **Add custom section** to paste multiple lines of mod settings. Choose **Show full config file** to edit the entire file
+- In **Overrides → Levels & XP**, enable player or dino levels and choose **Calculate XP**. Enter total XP at level 2 and the maximum level. Commander distributes the difference evenly across the levels, and you can adjust individual values before saving
 - Player and dino stat multipliers in a table; overrides such as engrams, level XP, per-creature damage and resistance, creature replacements and spawn weights, per-resource harvest amounts, crafting costs, stack sizes, supply crate contents and spawn containers are edited in forms, picking creatures and items from a searchable list instead of writing them by hand. The list is read from the server's own game files, so it includes the mods it loads; on ASE it has English and Chinese names, builds with the ASA dictionary match official creature and item names by class and fall back to class labels
 - Welcome message and broadcasts in a color editor: select text and pick a color instead of writing RichColor tags
 - Import by file or settings group, or copy to several servers at once. Between servers you can select the name, game branch (ASE), admin password, launch arguments, mods and more. Each server has its own ports. Exported JSON omits the admin password.
