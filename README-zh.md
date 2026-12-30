@@ -61,6 +61,7 @@
   - 插件可以随包提供 `config.form.json`。从 ark-server-api.com 插件目录安装的插件缺少随包表单时，打开配置会自动从商城获取匹配的表单并检查更新。表单页签显示版本，浏览器会缓存已下载的表单。支持 ArkShop 和 Permissions。
   - Commander 0.4.2 起，TBroShop 0.2 优先使用 `ArkShop/config.form.json`。旧安装缺少该文件时，开启在线目录并打开插件配置即可从商城获取表单。离线更新只需从 TBroShop 包中复制表单文件，保留现有 `config.json` 和玩家数据库。
   - 在「主机资源 → 数据库」点「部署数据库」。新部署 TBroShop 或 TBroTribeSync 推荐选择 PostgreSQL。仅支持 MySQL 协议的旧插件建议选择 MariaDB。在插件配置中选择对应的数据库连接。
+  - 旧插件有 SSL 兼容问题时，在提供该开关的版本中，部署 MySQL 或 MariaDB 时可开启「关闭 SSL（兼容旧版插件）」。已有一键部署的实例点「修改」，保存后重启数据库，已停止的直接启动。重建保留原数据卷。此端口的所有连接都将使用明文，仅在可信网络使用。关闭开关并重建可恢复默认设置。
   - **从 ASM 迁移插件数据**。在提供「导入 / 导出」的版本中，先备份旧库，让插件在新库建表，再停止两边的游戏服和其他写入。保持数据库运行。在目标库点「导入 / 导出 → 从 MySQL 导入」，填旧服的 MySQL 或 MariaDB 只读连接（Docker Desktop 访问宿主机可用 `host.docker.internal`），点「读取源表」，勾选所需表后导入。目标表须同名、为空且字段兼容，MySQL / MariaDB 目标表需使用 InnoDB。迁入 PostgreSQL 时确认插件支持它。旧 ArkShop 通过 latin1 连接存入 UTF-8 时，勾选对应选项并单独迁移这些表。开服前核对玩家数据和各地图的插件连接。
   - 「导出文件」可选择表下载 `.arkdb.gz`，在另一实例点「导入文件」恢复。文件只保存表名、列名和数据，上传上限为 2 GiB。请另存建表定义和插件配置，妥善保管玩家数据。
   - 在「插件」中打开 TBroTribeSync 0.7 的配置，可用表单填写授权码、设置部落同步选项、选择已部署的 PostgreSQL 或手动填写连接。每个集群共用一个独立数据库。保存后在 RCON 执行 `TribeSync.Reload` 和 `TribeSync.Status`。
