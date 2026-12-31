@@ -245,7 +245,9 @@ docker compose up -d
 
 - 开服期间 Docker Desktop 必须开着，电脑也不能睡眠；退出 Docker Desktop 会让开服器和 ARK 服务器一起停止。
 - 第一次启动要下载约 20 GB 的服务端文件，在 Windows 上比 Linux 慢。管理端可使用 Docker 本地镜像共享游戏资源，独立文件可放在 Docker 卷里，存档、配置和备份在 `D:\ArkCommander\data`。
-- 同一个局域网的朋友，在游戏控制台输入 `open <你的局域网 IP>:7777`（在 PowerShell 里执行 `ipconfig` 查看 IPv4 地址）；自己电脑上的游戏用 `open 127.0.0.1:7777`。不在同一个网络、又没有公网 IP 的话，用「P2P 联机房」，见下面的使用说明。
+- **生存进化（ASE）**：在 Steam「查看 → 游戏服务器 → 收藏」添加 `IP:查询端口`（同机示例 `127.0.0.1:27015`），再从游戏内「加入方舟 → 收藏」进服。
+- **生存飞升（ASA）**：在游戏控制台输入 `open IP:游戏端口`（同机示例 `open 127.0.0.1:7777`）。
+- 端口以开服器中该服的设置为准。局域网朋友把 `127.0.0.1` 换成开服电脑的 IPv4 地址（在 PowerShell 里执行 `ipconfig` 查看）。不在同一个网络、又没有公网 IP 的话，用「P2P 联机房」，见下面的使用说明。
 - WSL 默认最多只用一半内存，16 GB 的电脑开方舟服务器会比较紧：在 `%UserProfile%\.wslconfig` 里写入 `[wsl2]` 和 `memory=12GB` 两行，再在 PowerShell 里执行 `wsl --shutdown` 并重新打开 Docker Desktop。
 
 ### 可选的环境变量

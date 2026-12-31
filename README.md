@@ -245,7 +245,9 @@ Notes:
 
 - Docker Desktop must stay running while you host, and the PC must not sleep; quitting Docker Desktop stops Commander and the ARK servers.
 - The first start downloads about 20 GB of server files, slower on Windows than on Linux. Commander can share game resources through Docker images and store private files in a Docker volume; saves, settings and backups live in `D:\ArkCommander\data`.
-- Friends on the same home network type `open <your LAN IP>:7777` in the game console (run `ipconfig` in PowerShell to find the IPv4 address); on the same PC use `open 127.0.0.1:7777`. For friends elsewhere when you have no public IP, use a P2P room, see Usage notes below.
+- **ASE** — In Steam, go to View → Game Servers → Favorites and add `IP:query port` (for example, `127.0.0.1:27015` on the same PC). In game, select Join ARK → Favorites to join.
+- **ASA** — Type `open IP:game port` in the game console (for example, `open 127.0.0.1:7777` on the same PC).
+- Use the ports assigned to your server in Commander. Friends on the same network replace `127.0.0.1` with the host PC’s IPv4 address. Run `ipconfig` in PowerShell to find it. For friends elsewhere when you have no public IP, use a P2P room as described in Usage notes below.
 - WSL uses at most half of your RAM by default, which is tight for ARK on a 16 GB PC: put `[wsl2]` and `memory=12GB` on two lines in `%UserProfile%\.wslconfig`, run `wsl --shutdown` in PowerShell, then reopen Docker Desktop.
 
 ### Optional environment variables
