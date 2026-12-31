@@ -59,6 +59,8 @@
 - Mod 管理：生存进化（ASE）显示创意工坊名称和预览图，粘贴链接自动识别 ID，拖动调整加载顺序，检测并只更新有变化的 Mod，支持 Total Conversion Mod，可以清理不再使用的 Mod；填写自己的 Steam Web API Key 后能在管理端里浏览、搜索创意工坊；生存飞升（ASA）填 CurseForge 项目 ID。在提供「搜索 CurseForge」的版本中，将自己的 CURSEFORGE_API_KEY 传给管理端容器并重建管理端，打开 Mod 页搜索、查看封面和比较本地与最新文件 ID。启动或重启时，游戏更新全部已配置的 Mod
 - 插件：生存进化（ASE）用 ArkApi（内置 3.56），生存飞升（ASA）用 AsaApi，按服务器单独启用；从插件目录一键安装和更新 ark-server-api.com 上的插件，也可以上传 zip；在线编辑 config.json
   - 从 v0.4.39 起，启用 ArkApi 的 ASE 服会保留固定网卡地址，避免部分插件在重启或重建容器后机器码变化。**当前授权有效时，保持游戏服运行，先升级开服器**，让它尝试保存当前地址。升级后从开服器重启游戏服并检查插件日志。已停服或机器码已变化时，可能需要联系插件作者重新绑定。接入开服器数据库网络时，请使用 Docker Engine 25 或更高版本。
+  - 从 v0.4.40 起，Windows 安装脚本默认在本机保存首张网卡的 MAC 地址。启用 ArkApi 的 ASE 地图默认共用这个地址，要求 Docker Engine 25 或更高版本。旧安装可在「插件 → ASE 插件机器码」复制命令，在宿主机 PowerShell 运行一次后刷新。若某张地图的授权已绑定独立地址，请在下次开服前停服，关闭该地图的「使用 Windows 宿主机网卡地址」。
+  - 从 v0.4.40 起，在「浏览插件」或「插件」页可以查看插件和框架的已下载量、下载速度和校验安装状态。已知文件总大小时还会显示百分比。
   - 插件可以随包提供 `config.form.json`。从 ark-server-api.com 插件目录安装的插件缺少随包表单时，打开配置会自动从商城获取匹配的表单并检查更新。表单页签显示版本，浏览器会缓存已下载的表单。支持 ArkShop 和 Permissions。
   - Commander 0.4.2 起，TBroShop 0.2 优先使用 `ArkShop/config.form.json`。旧安装缺少该文件时，开启在线目录并打开插件配置即可从商城获取表单。离线更新只需从 TBroShop 包中复制表单文件，保留现有 `config.json` 和玩家数据库。
   - 在「主机资源 → 数据库」点「部署数据库」。新部署 TBroShop 或 TBroTribeSync 推荐选择 PostgreSQL。仅支持 MySQL 协议的旧插件建议选择 MariaDB。在插件配置中选择对应的数据库连接。
@@ -238,6 +240,9 @@ configs:
       }
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
+if ($LASTEXITCODE -eq 0) {
+  iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/install/ase-host-mac.ps1).RawContentStream.ToArray()))
+}
 ```
 
 4. 浏览器打开 `https://localhost:8443`，设置管理员账号和密码后登录，点「新建服务器」。

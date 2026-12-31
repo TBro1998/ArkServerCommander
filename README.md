@@ -59,6 +59,8 @@ Maintenance calendar lists the next run of each maintenance task. Stability show
 - Mods: Workshop names and previews for ASE, paste a link to add a mod, drag to reorder, detect and update only the changed mods, total conversion mods, clean up mods that are no longer used; with your own Steam Web API key, browse and search the Workshop in Commander; CurseForge project IDs for ASA. In builds with Search CurseForge, set CURSEFORGE_API_KEY on the Commander container and recreate it. Open Mods to search, preview and compare local and latest file IDs. The game updates configured mods at startup
 - Plugins: ArkApi for ASE (3.56 built in) and AsaApi for ASA, enabled per server. Install and update plugins from ark-server-api.com through the plugin catalog or upload a zip; edit config.json in the browser
   - Starting with v0.4.39, each ASE server with ArkApi keeps a fixed network adapter address so plugins using the game's device ID can retain their licenses across restarts and container rebuilds. **If your license works, leave the game server running while updating Commander** so it can try to save the current address. Then restart the game server from Commander and check the plugin log. If the server was stopped or its machine ID already changed, contact the plugin author about rebinding. Use Docker Engine 25 or later if the server also uses Commander's database network.
+  - Starting with v0.4.40, Windows setup saves the first host network adapter’s MAC address locally. All ASE maps with ArkApi use it by default. This requires Docker Engine 25 or later. For older installations, copy the command from **Plugins → ASE plugin machine ID**, run it once in PowerShell on the host and refresh the page. If a map is licensed to its dedicated address, stop that map and turn off **Use the Windows host MAC address** before starting it again.
+  - In v0.4.40 and later, **Browse plugins** and the **Plugins** tab show bytes downloaded, download speed, and verification and installation status for plugins and frameworks. A percentage appears when the file size is known.
   - Plugins can include `config.form.json`. For plugins installed from the ark-server-api.com catalog without a bundled form, opening the configuration checks the store for a matching form and updates. The Form tab shows the revision. Your browser caches downloaded forms. ArkShop and Permissions are supported.
   - Commander 0.4.2 reads the TBroShop 0.2 form from `ArkShop/config.form.json`. If it is missing, enable the online catalog and open the configuration to fetch it from the store. For an offline update, copy just the form from the TBroShop package and keep your existing `config.json` and player database.
   - Open Host resources → Databases and select Deploy a database. We recommend PostgreSQL for new TBroShop and TBroTribeSync installations and MariaDB for older plugins that only support the MySQL protocol. Select the connection in the plugin settings.
@@ -238,6 +240,9 @@ configs:
       }
 '@ | Set-Content -Encoding ascii docker-compose.yml
 docker compose up -d
+if ($LASTEXITCODE -eq 0) {
+  iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing https://arkfgf.com/install/ase-host-mac.ps1).RawContentStream.ToArray()))
+}
 ```
 
 4. Open `https://localhost:8443` in a browser, create the admin account, sign in and click "New server".
