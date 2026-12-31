@@ -363,6 +363,8 @@ When Add pool is available, each pool has its own name, switch, cost and rewards
 
 When both Commander and the portal support draw colors, open the prize draw settings and choose a pool. Use **Pool background color** to tint the landscape. Select a prize and use **Prize card color** to customize its card. Pick a color or enter a hex value such as `#FF8800`, then select **Save all pools**. To restore a default, select **Reset** beside that color and save again.
 
+When available, turn on **Iridescent overlay** to add a rainbow edge and a diagonal highlight over the selected prize's card color. The switch defaults to off for both regular and featured prizes. Select **Save all pools** to apply the change.
+
 For coins, join the server first. Sign in with Steam and open Prize draw. Pick a pool to check your balance, cost, remaining draws and next draw odds. Select Draw once. The pointer stops on the winning card. Coins and credits are added automatically. For items and creatures select Claim in game on the result or in My rewards. If you are offline, your prize stays available until you join a supported server and claim it. Refresh after changing maps. Claims remain available when draws are paused.
 
 **Shop database access**. Adjustments and top-ups use the shared shop. Vote rewards use the voted server’s configuration. Commander needs access to read and update player balances, create tables and record transfers. Back up Commander data and the shop database including transfers and adjustments together.
