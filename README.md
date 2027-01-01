@@ -39,7 +39,7 @@ Maintenance calendar lists the next run of each maintenance task. Stability show
 - Scheduled tasks: restart, backup (keep a number of copies or a number of days), update, update when available, wipe, command, start / stop
 - Shutdown countdowns: broadcast a countdown in game before stopping, restarting or updating, with your own messages and reason; run right away when nobody is online; cancel at any time
 - One-click server and mod updates, or update on every start; or check Steam and the Workshop on a schedule and only count down, update and restart when something is new; choose the game version (Snail Aquatica (361) / Wildcard Original (358))
-- Live logs (server output, ShooterGame.log, plugin logs) and an RCON console: run commands, broadcast, save the world
+- Follow server output, game logs and plugin logs in Logs. Each start saves server output and the game log separately. Select, view or delete earlier runs even after the container is recreated. Clean up old logs keeps the newest file in the selected tab. The RCON console supports commands, broadcasts and world saves.
 - Player management: online players and players from the save in one list; message, rename, kick, kill, ban and unban; edit the admin, exclusive-join (whitelist) and join-when-full lists
 - Save backups: manual or scheduled, download, upload, restore
 - Save data: players, tribes (members and tribe log), tamed creatures (level, stat points, imprint) and structure counts read from the save files, shown on the official map
