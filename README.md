@@ -20,6 +20,8 @@
 
 Open Servers after signing in. Where available, Players across servers lists each connection with its current map, server and platform ID. Search by player, map, server or ID. Select a row to open player management on that server. Each server card shows its player count. Open Host resources for images, databases and disk usage.
 
+Starting with v0.4.49, ASE and ASA server cards, list rows and details use the online roster in Players. The roster refreshes every 30 seconds. An empty server shows 0. A ready server shows “—” when its roster is unavailable. If that persists, run `ListPlayers` in the server’s Console to check the response.
+
 Select Maintenance to find servers with game, mod or image updates or pending settings. Each server counts once. Select Servers with issues to review problems. Select the active filter again to see all servers. You can start multiple stopped servers together. Cluster IDs are masked by default. Use the eye icon to show or hide an ID.
 
 Expand Operations to compare hourly peaks today, yesterday and a week ago. Check the all-time peak, unique players, new and returning accounts and average play time. Select one server or all servers for the last hour, 24 hours or 7 days. Activity tracking starts after upgrading. Minute samples count a platform ID once across maps. Accounts seen for the first time today count as new, and accounts seen on an earlier day count as returning.
