@@ -362,6 +362,8 @@ Link the purchasing Steam account in Settings and activate the key under Player 
 
 Search the player dropdown by character name, Steam name or SteamID64. You can also enter a 17-digit SteamID64 directly for an offline player. Filter by type or search by skin name to see preferred designs, time remaining and expiry dates.
 
+With Commander 0.4.47 and Player Portal 0.6.40 or later, players can sign in to the ASE Player Portal and open **My skins** in the navigation to see the active skins on their Steam account. This includes RCON grants, even when the character is offline or the credit shop is closed.
+
 Choose **Timed skin** in **Credit shop**, then set the price, duration, skin type and skin blueprint. Purchases and prizes bind to the Steam account and cover all compatible mounts or items. Players can set a preferred costume and item skin in **My skins**. Each mount or item uses the first compatible design in preference order. Equipped physical skins take priority. Time runs offline and repeat grants extend the term. After the upgrade, the plugin ignores old target settings and keeps the latest expiry for duplicate grants of the same skin.
 
 For standalone RCON grants, use `TBroSkins.Grant <SteamID> <skin ID> <days>`. Remove the trailing request ID from older scripts. Each successful grant adds time, so check `TBroSkins.Status <SteamID> [page]` before retrying. Check both the wearer’s and a nearby player’s views on a test server before selling a skin. [TBroSkins installation guide](https://store.arkfgf.com/products/TBroSkins)
