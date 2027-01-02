@@ -322,6 +322,10 @@ On versions with **Operations**, update Commander and the Player Portal together
 
 ### Player portal
 
+Starting with Commander 0.4.57 and Player Portal 0.6.47, sign in to Commander and open **Player Portal** to manage your site. You can still edit site settings when the public portal is off. The admin and player pages run in separate containers. Commander checks for portal updates every hour. See the portal version in **Player Portal** and image downloads in **Host resources**.
+
+Back up the full Commander data directory before upgrading. The upgrade migrates portal settings, orders, balances and unclaimed rewards automatically. Include the `portal-admin` directory in future backups. Rolling back directly to 0.4.56 or earlier will show balances and orders from before the migration.
+
 With matching versions of Commander and the portal, hosts can run ASE and ASA at `/ase` and `/asa` with one deployment and Steam sign-in. Choose a game to edit its site information, background, news, pages, commands and rankings. Copy site details and the background from the other game if needed. Publish games automatically based on visible servers or select one. Chat histories are separate. Hosts can relay new public text messages between games.
 
 With Commander 0.4.24 and Player Portal 0.6.26 or later, ASE players can sign in with their in-game Steam account and open **Me → Tribe log**. Search the latest 200 synced events by source server or text and refresh even while offline. Hosts need ArkApi, TBroTribeSync 0.7 or 0.8 with `SyncLogs` enabled, and a PostgreSQL connection accessible to Commander. After creating a survivor or changing tribes, wait for the save and tribe membership to sync.
@@ -393,6 +397,8 @@ When both Commander and the portal support draw colors, open the prize draw sett
 When available, turn on **Iridescent overlay** to add a rainbow edge and a diagonal highlight over the selected prize's card color. The switch defaults to off for both regular and featured prizes. Select **Save all pools** to apply the change.
 
 For coins, join the server first. Sign in with Steam and open Prize draw. Pick a pool to check your balance, cost, remaining draws and next draw odds. Select Draw once. The pointer stops on the winning card. Coins and credits are added automatically. For items and creatures select Claim in game on the result or in My rewards. If you are offline, your prize stays available until you join a supported server and claim it. Refresh after changing maps. Claims remain available when draws are paused.
+
+If you are online and cannot claim a prize, check that you use the same Steam account in game and in the portal, your character is alive and you have free inventory slots. Hosts can check that ArkApi loaded TBroExtendedRcon on the current map and run `ListPlayers` and `GetPlayerPos <SteamID>` in RCON. Retry pending prizes after resolving the issue. For prizes marked for review, check the inventory and delivery logs before issuing a replacement.
 
 **Shop database access**. Adjustments and top-ups use the shared shop. Vote rewards use the voted server’s configuration. Commander needs access to read and update player balances, create tables and record transfers. Back up Commander data and the shop database including transfers and adjustments together.
 
